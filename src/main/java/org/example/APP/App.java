@@ -1,7 +1,4 @@
-package org.example;
-import java.util.logging.Level;
-import java.util.logging.LogManager;
-import java.util.logging.Logger;
+package org.example.APP;
 import com.mongodb.client.MongoDatabase;
 import org.example.Conexion.conexionBD;
 import org.example.Metodos.Validaciones;

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="fondo-principal" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Controladores.VentanaPrincipalController">
+
+    <stylesheets>
+        <URL value="@Estilos.css" />
+    </stylesheets>
+
+    <left>
+        <VBox prefWidth="220.0" spacing="12.0" styleClass="menu-lateral" BorderPane.alignment="CENTER">
+
+            <padding>
+                <Insets bottom="25" left="18" right="18" top="30" />
+            </padding>
+
+            <Label styleClass="titulo-principal" text="GESTIÓN" />
+
+            <Label styleClass="subtitulo" text="SISTEMA DE CONTROL" />
+
+            <Region prefHeight="20" />
+
+            <Button fx:id="btnInicio" maxWidth="Infinity" onAction="#mostrarInicio" styleClass="menu-button" text="Inicio">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+
+            <Button fx:id="btnGestionAnimales" maxWidth="Infinity"  styleClass="menu-button" text="Gestion Animales" onAction="#mostrarAnimales">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+
+            <Button fx:id="btnAdoptantes" maxWidth="Infinity"  styleClass="menu-button" text="Adoptantes">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+
+            <Button fx:id="btnListaAnimales" maxWidth="Infinity" styleClass="menu-button" text="Lista Animales">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+            <Button fx:id="btnListaAdoptantes" maxWidth="Infinity" styleClass="menu-button" text=" Lista Adoptantes">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+            <Button fx:id="btnListaAdoptados" maxWidth="Infinity" styleClass="menu-button" text="Lista Adopciones">
+                <font>
+                    <Font name="System Bold" size="12.0" />
+                </font>
+            </Button>
+
+        </VBox>
+    </left>
+    <center>
+        <VBox fx:id="contenedorContenido" spacing="10" style="-fx-padding: 20;">
+
+            <Label fx:id="lblTitulo" styleClass="label-TituloP" text="¡Bienvenido!" />
+
+            <Label fx:id="lblDescripcion" styleClass="label-descripcion" text="Selecciona un apartado para comenzar a gestionar los datos." />
+
+
+        </VBox>
+
+
+    </center>
+
+</BorderPane>

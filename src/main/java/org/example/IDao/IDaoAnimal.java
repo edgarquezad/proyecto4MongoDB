@@ -6,7 +6,7 @@ import java.util.List;
 public  interface IDaoAnimal {
 
 
-    int add(Animal animal);
+    boolean add(Animal animal);
 
     int delete(int id);
 
