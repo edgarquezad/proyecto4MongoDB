@@ -26,10 +26,10 @@
 
                    HBox.hgrow="ALWAYS"/>
 
-        <Button text="Buscar"
+        <Button fx:id="btnBuscar" text="Buscar" onAction="#buscar"
         />
 
-        <Button text="Limpiar"
+        <Button text="Limpiar" onAction="#limpiar"
         />
 
     </HBox>
@@ -37,10 +37,10 @@
         <Button fx:id="btnAgregar" text="Agregar Animal" onAction="#formularioAgregar">
 
         </Button>
-        <Button fx:id="btnEditar" text="Editar Animal">
+        <Button fx:id="btnEditar" text="Editar Animal" onAction="#editarAnimal"  >
 
         </Button>
-        <Button fx:id="btnEliminar" text="Eliminar Animal">
+        <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar Animal">
 
         </Button>
 
@@ -63,7 +63,7 @@
                              prefWidth="180"/>
                 <TableColumn fx:id="colEdad"
                              text="Edad"
-                             prefWidth="-Infinity"/>
+                             prefWidth="60"/>
                 <TableColumn fx:id="colRaza"
                              text="Raza"
                              prefWidth="180"/>

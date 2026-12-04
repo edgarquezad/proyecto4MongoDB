@@ -1,4 +1,5 @@
 package org.example.Controladores;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -6,9 +7,10 @@ import javafx.stage.Stage;
 import org.example.Metodos.AnimalService;
 import org.example.Modelos.Animal;
 import org.example.Modelos.Estado;
-import java.sql.Date;
+
 import java.time.LocalDate;
 import java.util.Optional;
+
 public class FormularioAnimales {
 
     @FXML
@@ -30,11 +32,26 @@ public class FormularioAnimales {
 
 
     AnimalService animalService = new AnimalService();
-    private VentanaAnimales animales;
 
+    private VentanaAnimales ventanaAnimales;
+    private Animal animal;
+
+    public void setPiezaSeleccionada(Animal animal) {
+        this.animal = animal;
+
+        this.txtNombre.setText(animal.getNombre());
+        this.txtEdad.setText(String.valueOf(animal.getEdad()));
+        this.cbSexo.setValue(animal.getSexo());
+        this.cbRaza.setValue(animal.getRaza());
+        this.cbEstado.setValue(animal.getEstado());
+        this.txtDescripcion.setText(animal.getDescripcion());
+        this.dpFecha.setValue(animal.getFechaIngreso());
+
+
+    }
 
     public void setventaAnimales(VentanaAnimales ventanaAnimales) {
-        this.animales = ventanaAnimales;
+        this.ventanaAnimales = ventanaAnimales;
 
     }
 
@@ -69,7 +86,7 @@ public class FormularioAnimales {
     }
 
     @FXML
-    private void guardar() {
+    private void guardarAnimal(ActionEvent actionEvent) {
 
         boolean valido = false;
         int edad = 0;
@@ -84,10 +101,9 @@ public class FormularioAnimales {
             String sexo = (String) cbSexo.getSelectionModel().getSelectedItem();
             String descripcion = txtDescripcion.getText();
             LocalDate localDate = dpFecha.getValue();
-            Date fecha = localDate == null ? null : Date.valueOf(localDate);
             Estado estado = (Estado) cbEstado.getSelectionModel().getSelectedItem();
 
-            Animal animal = new Animal(0, nombre, estado, fecha, descripcion, sexo, raza, edad);
+            Animal animal = new Animal(0, nombre, estado, localDate, descripcion, sexo, raza, edad);
             String resultado = animalService.addAnimal(animal);
 
             if (resultado == null) {
@@ -113,12 +129,63 @@ public class FormularioAnimales {
             }
         }
         if (valido) {
-            animales.cargarTabla();
+            ventanaAnimales.cargarTabla();
             limpiar();
         }
 
 
     }
+
+    @FXML
+    private void editarAnimal(ActionEvent actionEvent) {
+        String nombre = txtNombre.getText();
+        int edad = Integer.parseInt(txtEdad.getText());
+        String raza = (String) cbRaza.getValue();
+        String sexo = (String) cbSexo.getValue();
+        Estado estado = (Estado) cbEstado.getValue();
+        String descripcion = txtDescripcion.getText();
+        LocalDate fecha = dpFecha.getValue();
+
+        animal.setNombre(nombre);
+        animal.setEdad(edad);
+        animal.setRaza(raza);
+        animal.setSexo(sexo);
+        animal.setEstado(estado);
+        animal.setDescripcion(descripcion);
+        animal.setFechaIngreso(fecha);
+
+        String resultado = animalService.editarAnimal(animal);
+        if (resultado == null) {
+
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Animal");
+            alert.setHeaderText("Modificación realizada con éxito");
+            alert.setContentText("¿Qué deseas hacer ahora?");
+
+            ButtonType seguir = new ButtonType("Seguir editando");
+            ButtonType salir = new ButtonType("Salir");
+
+            alert.getButtonTypes().setAll(seguir, salir);
+
+            Optional<ButtonType> respuesta = alert.showAndWait();
+
+            ventanaAnimales.cargarTabla();
+
+            if (respuesta.isPresent() && respuesta.get() == salir) {
+                cerrar();
+            }
+
+        } else {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setContentText(resultado);
+            alert.showAndWait();
+        }
+
+
+    }
+
 
     @FXML
     private void limpiar() {
@@ -132,11 +199,19 @@ public class FormularioAnimales {
     }
 
     @FXML
-    private void cerrar(ActionEvent event) {
-        Button btnCerrar = (Button) event.getSource();
+    private void cerrar() {;
         Stage stage = (Stage) btnCerrar.getScene().getWindow();
         stage.close();
 
     }
+@FXML
+    public void guardar(ActionEvent event) {
+        if (animal == null) {
+            guardarAnimal(event);
+        } else {
+            editarAnimal(event);
+        }
+    }
+
 
 }

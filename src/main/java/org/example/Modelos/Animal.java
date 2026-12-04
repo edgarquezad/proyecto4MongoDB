@@ -2,6 +2,7 @@ package org.example.Modelos;
 
 import javafx.scene.control.DatePicker;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class Animal {
@@ -12,11 +13,11 @@ public class Animal {
     private String raza;
     private String sexo;
     private String descripcion;
-    private Date fechaIngreso;
+    private LocalDate fechaIngreso;
     Estado estado;
 
 
-    public Animal(int id, String nombre, Estado estado, Date fechaIngreso, String descripcion, String sexo, String raza, int edad) {
+    public Animal(int id, String nombre, Estado estado, LocalDate fechaIngreso, String descripcion, String sexo, String raza, int edad) {
         this.id = id;
         this.nombre = nombre;
         this.estado = estado;
@@ -43,11 +44,11 @@ public class Animal {
         this.estado = estado;
     }
 
-    public Date getFechaIngreso() {
+    public LocalDate getFechaIngreso() {
         return fechaIngreso;
     }
 
-    public void setFechaIngreso(Date fechaIngreso) {
+    public void setFechaIngreso(LocalDate fechaIngreso) {
         this.fechaIngreso = fechaIngreso;
     }
 
