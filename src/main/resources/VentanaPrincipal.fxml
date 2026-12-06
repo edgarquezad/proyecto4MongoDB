@@ -37,7 +37,7 @@
                 </font>
             </Button>
 
-            <Button fx:id="btnAdoptantes" maxWidth="Infinity"  styleClass="menu-button" text="Adoptantes">
+            <Button fx:id="btnAdoptantes" maxWidth="Infinity" onAction="#mostrarAdoptantes" styleClass="menu-button" text="Adoptantes">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>

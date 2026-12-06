@@ -1,9 +1,8 @@
 package org.example.Modelos;
 
-import javafx.scene.control.DatePicker;
+import org.example.Utiles.Estado;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 public class Animal {
 

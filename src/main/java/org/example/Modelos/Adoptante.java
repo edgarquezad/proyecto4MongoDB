@@ -1,6 +1,6 @@
 package org.example.Modelos;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Adoptante {
     private String dni;
@@ -9,18 +9,18 @@ public class Adoptante {
     private String telefono;
     private String direccion;
     private String email;
-    private Date fechaRegistro;
+    private LocalDate fechaRegistro;
     private String preferenciasAdopcion;
 
-    public Adoptante(String dni, String preferenciasAdopcion, Date fechanaRegistro, String email, String direccion, String telefono, String apellido, String nombre) {
+    public Adoptante(String dni, String nombre, String apellido, String telefono, String direccion, String email, LocalDate fechaRegistro, String preferenciasAdopcion) {
         this.dni = dni;
-        this.preferenciasAdopcion = preferenciasAdopcion;
-        this.fechaRegistro = fechanaRegistro;
-        this.email = email;
-        this.direccion = direccion;
-        this.telefono = telefono;
-        this.apellido = apellido;
         this.nombre = nombre;
+        this.apellido = apellido;
+        this.telefono = telefono;
+        this.direccion = direccion;
+        this.email = email;
+        this.fechaRegistro = fechaRegistro;
+        this.preferenciasAdopcion = preferenciasAdopcion;
     }
 
     public String getDni() {
@@ -71,11 +71,11 @@ public class Adoptante {
         this.email = email;
     }
 
-    public Date getFechaRegistro() {
+    public LocalDate getFechaRegistro() {
         return fechaRegistro;
     }
 
-    public void setFechaRegistro(Date fechaRegistro) {
+    public void setFechaRegistro(LocalDate fechaRegistro) {
         this.fechaRegistro = fechaRegistro;
     }
 

@@ -1,12 +1,11 @@
-package org.example.Controladores;
+package org.example.Controladores.Animal;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.Metodos.AnimalService;
 import org.example.Modelos.Animal;
-import org.example.Modelos.Estado;
+import org.example.Utiles.Estado;
 
 import java.time.LocalDate;
 import java.util.Optional;
@@ -86,7 +85,7 @@ public class FormularioAnimales {
     }
 
     @FXML
-    private void guardarAnimal(ActionEvent actionEvent) {
+    private void guardarAnimal() {
 
         boolean valido = false;
         int edad = 0;
@@ -137,7 +136,7 @@ public class FormularioAnimales {
     }
 
     @FXML
-    private void editarAnimal(ActionEvent actionEvent) {
+    private void editarAnimal() {
         String nombre = txtNombre.getText();
         int edad = Integer.parseInt(txtEdad.getText());
         String raza = (String) cbRaza.getValue();
@@ -205,11 +204,11 @@ public class FormularioAnimales {
 
     }
 @FXML
-    public void guardar(ActionEvent event) {
+    public void guardar() {
         if (animal == null) {
-            guardarAnimal(event);
+            guardarAnimal();
         } else {
-            editarAnimal(event);
+            editarAnimal();
         }
     }
 

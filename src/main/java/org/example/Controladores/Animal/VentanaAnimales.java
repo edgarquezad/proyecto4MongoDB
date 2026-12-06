@@ -1,4 +1,4 @@
-package org.example.Controladores;
+package org.example.Controladores.Animal;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -11,7 +11,8 @@ import javafx.stage.Stage;
 import org.example.Metodos.AnimalService;
 import org.example.Metodos.GestorLogs;
 import org.example.Modelos.Animal;
-import org.example.Modelos.Estado;
+import org.example.Utiles.Estado;
+import org.example.Utiles.URLS;
 
 import java.net.URL;
 import java.util.Date;
@@ -72,7 +73,7 @@ public class VentanaAnimales {
     //abrimos un formulario preparado para añdir
     @FXML
     public void formularioAgregar() {
-        URL url = getClass().getResource("/Vistas/Animal/FormularioAnimales.fxml");
+        URL url = getClass().getResource(URLS.formularioAnimal);
         if (url == null) {
             throw new IllegalArgumentException("Fichero no encontrado");
         }
@@ -93,13 +94,9 @@ public class VentanaAnimales {
 
 
         } catch (Exception e) {
-            ;
-            GestorLogs.logger.log(Level.SEVERE, "Erro al actualizar la tabla", e);
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setContentText("Error al intentar agregar animal");
-            alert.showAndWait();
+            GestorLogs.logger.log(Level.SEVERE, "Error al intentar abrir el formulario de animales", e);
+
 
         }
 
@@ -115,11 +112,11 @@ public class VentanaAnimales {
             alert.setTitle("Editar Animal");
             alert.setContentText("no se ha seleccionado ningun animal de la lista");
             alert.showAndWait();
-            throw new RuntimeException("Error al editar animal");
+            throw new RuntimeException("No se ha seleccionado ningun Animal de la lista");
 
         }
 
-        URL url = getClass().getResource("/Vistas/Animal/FormularioAnimales.fxml");
+        URL url = getClass().getResource(URLS.formularioAnimal);
         if (url == null) {
             throw new IllegalArgumentException("Fichero no encontrado");
         }
@@ -142,11 +139,8 @@ public class VentanaAnimales {
 
 
         } catch (Exception e) {
-            GestorLogs.logger.log(Level.SEVERE, "Error al editar formulario Usuarios", e);
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setContentText("no se ha podido modificar el formulario");
-            alert.showAndWait();
+            GestorLogs.logger.log(Level.SEVERE, "Error al intentar abrir el formulario", e);
+
         }
 
     }
@@ -165,7 +159,7 @@ public class VentanaAnimales {
 
         AnimalService animalService = new AnimalService();
         String resultado = animalService.delete(animalSeleccionado);
-        System.out.printf("reultado" + resultado);
+
 
         if (resultado == null) {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -188,7 +182,7 @@ public class VentanaAnimales {
 
         String busqueda = txtBuscar.getText();
         List<Animal> listaAnimales = animalService.busqueda(busqueda);
-        if (listaAnimales.isEmpty()){
+        if (listaAnimales.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setContentText("No se han encontrado animales.");
             alert.showAndWait();

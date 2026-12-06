@@ -1,5 +1,7 @@
 package org.example.Modelos;
 
+import org.example.Utiles.EstadoAdopcion;
+
 import java.util.Date;
 
 public class Adopcion {

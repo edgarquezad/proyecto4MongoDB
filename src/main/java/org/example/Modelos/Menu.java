@@ -1,6 +1,6 @@
 package org.example.Modelos;
 
-import org.example.Metodos.Validaciones;
+import org.example.Utiles.Validaciones;
 
 import java.util.Scanner;
 

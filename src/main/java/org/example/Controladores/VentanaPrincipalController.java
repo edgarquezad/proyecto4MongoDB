@@ -5,8 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import org.example.Metodos.GestorLogs;
 
+import java.io.IOException;
 import java.net.URL;
+import java.util.logging.Level;
 
 
 public class VentanaPrincipalController {
@@ -37,6 +40,7 @@ public class VentanaPrincipalController {
         URL url = this.getClass().getResource("/Vistas/Animal/VentanaAnimales.fxml");
         if (url == null) {
             throw new RuntimeException("Formulario VentanasAnimale_fxml no econtrada");
+
         }
 
         try {
@@ -48,7 +52,9 @@ public class VentanaPrincipalController {
 
 
         }catch (Exception e){
+            GestorLogs.logger.log(Level.WARNING, "Erro al cargar la ventanaAnimales");
             throw new RuntimeException(e);
+
         }
 
 
@@ -57,7 +63,23 @@ public class VentanaPrincipalController {
 
     @FXML
     private void mostrarAdoptantes() {
-        contenedorContenido.getChildren().clear();
+        URL url =this.getClass().getResource("/Vistas/Adoptante/VentanaAdoptante.fxml");
+        if (url == null){
+
+            throw new RuntimeException("Error al cargar la tabla ventanaAdoptantes");
+        }
+        try {
+            FXMLLoader cargarFXML = new FXMLLoader(url);
+            Parent contenidoFormularioAnimal = (Parent) cargarFXML.load();
+
+            contenedorContenido.getChildren().setAll(contenidoFormularioAnimal); // altualizamos el contenedor
+
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+
 
     }
 

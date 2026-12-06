@@ -5,10 +5,11 @@ import org.bson.Document;
 import org.example.Conexion.conexionBD;
 import org.example.IDao.IDaoAnimal;
 import org.example.Modelos.Animal;
-import org.example.Modelos.Estado;
+import org.example.Utiles.Estado;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class DaoAnimal implements IDaoAnimal {
@@ -35,7 +36,7 @@ public class DaoAnimal implements IDaoAnimal {
             document.append("edad", animal.getEdad());
             document.append("sexo", animal.getSexo());
             document.append("descripcion", animal.getDescripcion());
-            document.append("fecha", java.util.Date.from(
+            document.append("fecha", Date.from(
                     animal.getFechaIngreso()
                             .atStartOfDay(ZoneId.systemDefault())
                             .toInstant()

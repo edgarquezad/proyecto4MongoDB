@@ -1,7 +1,7 @@
 package org.example.APP;
 import com.mongodb.client.MongoDatabase;
 import org.example.Conexion.conexionBD;
-import org.example.Metodos.Validaciones;
+import org.example.Utiles.Validaciones;
 import org.example.Modelos.Menu;
 
 import java.util.Scanner;

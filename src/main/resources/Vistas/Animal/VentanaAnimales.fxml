@@ -3,7 +3,7 @@
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.Controladores.VentanaAnimales"
+      fx:controller="org.example.Controladores.Animal.VentanaAnimales"
       spacing="20"
       stylesheets="/Estilos.css"
       styleClass="contenedor">
