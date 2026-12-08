@@ -5,7 +5,6 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 
 public class conexionBD {
-
     private static conexionBD instancia;
 
     private MongoClient mongo;

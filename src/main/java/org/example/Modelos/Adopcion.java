@@ -2,25 +2,25 @@ package org.example.Modelos;
 
 import org.example.Utiles.EstadoAdopcion;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class Adopcion {
     private int id;
     private Animal animal;
     private Adoptante adoptante;
-    private Date fechaResolucion;
-    private Date fechaSolicitud;
+    private LocalDate fechaResolucion;
+    private LocalDate fechaSolicitud;
     private EstadoAdopcion estadoAdopcion;
 
-    public Adopcion(int id,Animal animales, EstadoAdopcion estadoAdopcion, Date fechaSolicitud, Date fechaResolucion, Adoptante adoptante) {
+    public Adopcion(int id, Animal animal, Adoptante adoptante, LocalDate fechaResolucion, LocalDate fechaSolicitud, EstadoAdopcion estadoAdopcion) {
         this.id = id;
-        this.animal = animales;
-        this.estadoAdopcion = estadoAdopcion;
-        this.fechaSolicitud = fechaSolicitud;
-        this.fechaResolucion = fechaResolucion;
+        this.animal = animal;
         this.adoptante = adoptante;
+        this.fechaResolucion = fechaResolucion;
+        this.fechaSolicitud = fechaSolicitud;
+        this.estadoAdopcion = estadoAdopcion;
     }
-
 
     public int getId() {
         return id;
@@ -38,9 +38,6 @@ public class Adopcion {
         this.animal = animal;
     }
 
-    public void setAnimales(Animal animales) {
-        this.animal = animales;
-    }
 
     public Adoptante getAdoptante() {
         return adoptante;
@@ -50,19 +47,19 @@ public class Adopcion {
         this.adoptante = adoptante;
     }
 
-    public Date getFechaResolucion() {
+    public LocalDate getFechaResolucion() {
         return fechaResolucion;
     }
 
-    public void setFechaResolucion(Date fechaResolucion) {
+    public void setFechaResolucion(LocalDate fechaResolucion) {
         this.fechaResolucion = fechaResolucion;
     }
 
-    public Date getFechaSolicitud() {
+    public LocalDate getFechaSolicitud() {
         return fechaSolicitud;
     }
 
-    public void setFechaSolicitud(Date fechaSolicitud) {
+    public void setFechaSolicitud(LocalDate fechaSolicitud) {
         this.fechaSolicitud = fechaSolicitud;
     }
 
@@ -70,17 +67,7 @@ public class Adopcion {
         return estadoAdopcion;
     }
 
-    @Override
-    public String toString() {
-        return "Adopcion{" +
-                "id=" + id +
-                ", animal=" + animal +
-                ", adoptante=" + adoptante +
-                ", fechaResolucion=" + fechaResolucion +
-                ", fechaSolicitud=" + fechaSolicitud +
-                ", estadoAdopcion=" + estadoAdopcion +
-                '}';
-    }
+
 
     public void setEstadoAdopcion(EstadoAdopcion estadoAdopcion) {
         this.estadoAdopcion = estadoAdopcion;

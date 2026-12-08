@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import org.example.Metodos.AdoptanteService;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.logging.Level;
 
 public class VentanaAdoptante {
+    public TextField txtBuscar;
     @FXML
     private TableView<Adoptante> tablaAdoptante;
     @FXML
@@ -40,6 +42,7 @@ public class VentanaAdoptante {
     @FXML
     private TableColumn<Adoptante, String> colPreferencia;
 
+    private final AdoptanteService adoptanteService = new AdoptanteService();
 
     public void initialize() {
         colDni.setCellValueFactory(new PropertyValueFactory<>("dni"));
@@ -49,7 +52,7 @@ public class VentanaAdoptante {
         colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colFechaRegistro.setCellValueFactory(new PropertyValueFactory<>("fechaRegistro"));
-        colPreferencia.setCellValueFactory(new PropertyValueFactory<>("preferenciasAdopcion"));
+        colPreferencia.setCellValueFactory(new PropertyValueFactory<>("preferenciaAdopcion"));
         cargarTabla();
 
 
@@ -72,13 +75,12 @@ public class VentanaAdoptante {
 
         URL url = getClass().getResource(URLS.formularioAdoptante);
         if (url == null) {
-            throw new RuntimeException("No se ha podido cargar el formularioAdoptante");
+            throw new RuntimeException("No se encontró el archivo FXML del formulario de adoptante");
         }
 
         try {
             FXMLLoader cargarFMXL = new FXMLLoader(url);
             Parent cargarFormulario = cargarFMXL.load();
-
             //capturamos la ventana
 
             formularioAdoptante formularioAdoptante = cargarFMXL.getController();
@@ -108,16 +110,28 @@ public class VentanaAdoptante {
 
         URL url = getClass().getResource(URLS.formularioAdoptante);
         if (url == null) {
-            throw new RuntimeException("No se ha podido cargar el formularioAdoptante");
+            throw new RuntimeException("No se ha podido cargar el FXML del formularioAdoptante");
         }
+        try {
 
-        FXMLLoader cargarFMXL = new FXMLLoader(url);
+            FXMLLoader cargarFMXL = new FXMLLoader(url);
+            Parent cargarFormulario = cargarFMXL.load();
+            formularioAdoptante capturarSeleccion = cargarFMXL.getController();
+            capturarSeleccion.setAdoptanteSeleccionado(adoptanteSeleccionado);
 
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setScene(new Scene(cargarFormulario));
+            nuevaVentana.showAndWait();
+
+
+        } catch (Exception e) {
+            GestorLogs.logger.log(Level.CONFIG, "error al crear la nueva venta formulario", e);
+        }
 
 
     }
 
-    public void eliminar() {
+    public void eliminarAdoptante() {
         Adoptante adoptanteSeleccionado = tablaAdoptante.getSelectionModel().getSelectedItem();
         if (adoptanteSeleccionado == null) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
@@ -135,10 +149,15 @@ public class VentanaAdoptante {
             alert.setTitle("Usuario Eliminado");
             alert.setContentText("Aoptante eliminado correctamente");
             alert.showAndWait();
+            actualizarTabla();
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error al eliminar");
-            alert.setContentText("error al elimnar el adoptante ");
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("No se puede eliminar");
+            alert.setHeaderText("El adoptante tiene adopciones asociadas");
+            alert.setContentText(
+                    "No es posible eliminar este adoptante porque tiene una o varias adopciones registradas.\n\n" +
+                            "Para mantener la integridad de los datos, debes conservar este registro."
+            );
             alert.showAndWait();
         }
 
@@ -146,10 +165,23 @@ public class VentanaAdoptante {
     }
 
     public void limpiar() {
+        txtBuscar.setText("");
+        actualizarTabla();
 
     }
 
     public void buscar() {
+        String buscar = txtBuscar.getText();
+        List<Adoptante> lista = adoptanteService.busqueda(buscar);
+        if (lista.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setContentText("No se han encontrado animales.");
+            alert.showAndWait();
+        } else {
+            //   tablaAdoptante.setItems(FXCollections.observableList(lista)); _-da problemas
+            tablaAdoptante.getItems().setAll(lista);
+
+        }
 
     }
 }

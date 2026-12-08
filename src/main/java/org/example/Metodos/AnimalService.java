@@ -9,12 +9,8 @@ import java.util.List;
 
 public class AnimalService {
 
-    private DaoAnimal daoAnimal;
-
-    public AnimalService() {
-
-        daoAnimal = new DaoAnimal();
-    }
+    private DaoAnimal daoAnimal= new DaoAnimal();
+    private final AdopcionService adopcionService= new AdopcionService();
 
 
     public List<Animal> obtenerTodos() {
@@ -22,7 +18,7 @@ public class AnimalService {
         return daoAnimal.getAnimales();
     }
 
-
+    ///Añadir Animal//
     public String addAnimal(Animal animal) {
         if (animal == null) {
             return "El animal no se ha creado";
@@ -60,7 +56,7 @@ public class AnimalService {
         }
 
     }
-
+    ///Editar Animal//
     public String editarAnimal(Animal animal) {
 
         if (animal == null) {
@@ -79,9 +75,13 @@ public class AnimalService {
     }
 
 
+    ///Eliminar Animal//
     public String delete(Animal animal) {
         if (animal == null){
             return "no se ha seleccionado ningun animal";
+        }
+        if(adopcionService.tieneAnimales(animal.getId())){
+            return "No se puede eliminar el animal porque tiene adopciones asociadas";
         }
 
         if (daoAnimal.delete(animal.getId())) {
@@ -92,6 +92,7 @@ public class AnimalService {
     }
 
 
+    ///Obtener busqueda//
     public List<Animal>busqueda (String busqueda){
         if (busqueda == null || busqueda.trim().isEmpty()){
             return new ArrayList<>(); //devolvemos una lista vacia
@@ -99,4 +100,6 @@ public class AnimalService {
 
         return daoAnimal.buscarAnimales(busqueda.trim());
     }
+
+
 }

@@ -33,7 +33,7 @@ public class DaoAdoptante implements IDaoAdoptante {
         document.append("direccion", adoptante.getDireccion());
         document.append("email", adoptante.getEmail());
         document.append("fechaRegistro", Date.from(adoptante.getFechaRegistro().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        document.append("preferenciasAdopcion", adoptante.getPreferenciasAdopcion());
+        document.append("preferenciasAdopcion", adoptante.getPreferenciaAdopcion());
         collectionAdoptante.insertOne(document);
 
         return true;
@@ -49,10 +49,38 @@ public class DaoAdoptante implements IDaoAdoptante {
     }
 
 
+
     @Override
-    public Adoptante getAdoptante(String dni) {
-        return null;
+    public List<Adoptante> getBuscar(String busqueda) {
+        //$regex: permite buscar coincidencias parciales.
+        //$options: "i": ignora  diferencias entre mayúsculas y minúsculas.
+        List<Adoptante> list = new ArrayList<>();
+        Document filtro = new Document("$or", List.of(
+                new Document("nombre", new Document("$regex", busqueda).append("$options", "i")),
+                new Document("dni", new Document("$regex", busqueda).append("$options", "i")),
+                new Document("telefono", new Document("$regex", busqueda))
+
+        ));
+
+        for (Document document : collectionAdoptante.find(filtro)) {
+            Adoptante adoptante = new Adoptante(
+                    document.getString("dni"),
+                    document.getString("nombre"),
+                    document.getString("apellido"),
+                    document.getString("telefono"),
+                    document.getString("direccion"),
+                    document.getString("email"),
+                    document.getDate("fechaRegistro").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                    document.getString("preferenciaAdopcion")
+            );
+            list.add(adoptante);
+
+        }
+
+
+        return list;
     }
+
 
     /// //////////////// List of Adopters /////////////
     @Override
@@ -62,7 +90,14 @@ public class DaoAdoptante implements IDaoAdoptante {
         for (Document document : collectionAdoptante.find()) {
             Adoptante adoptante = new Adoptante(
 
-                    document.getString("dni"), document.getString("nombre"), document.getString("apellido"), document.getString("telefono"), document.getString("direccion"), document.getString("email"), document.getDate("fechaRegistro").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(), document.getString("preferenciasAdopcion"));
+                    document.getString("dni"),
+                    document.getString("nombre"),
+                    document.getString("apellido"),
+                    document.getString("telefono"),
+                    document.getString("direccion"),
+                    document.getString("email"),
+                    document.getDate("fechaRegistro").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                    document.getString("preferenciasAdopcion"));
             listaAdoptantes.add(adoptante);
 
 
@@ -75,14 +110,14 @@ public class DaoAdoptante implements IDaoAdoptante {
     public boolean update(Adoptante adoptante) {
 
         Document documento = new Document();
-        documento.append("dni", adoptante.getNombre());
+        documento.append("dni", adoptante.getDni());
         documento.append("nombre", adoptante.getNombre());
         documento.append("apellido", adoptante.getApellido());
         documento.append("telefono", adoptante.getTelefono());
         documento.append("direccion", adoptante.getDireccion());
         documento.append("email", adoptante.getEmail());
         documento.append("fechaRegistro", Date.from(adoptante.getFechaRegistro().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        documento.append("preferenciasAdopcion", adoptante.getPreferenciasAdopcion());
+        documento.append("preferenciasAdopcion", adoptante.getPreferenciaAdopcion());
 
 
        /* return collectionAdoptante.updateOne(new Document("$or", Arrays.asList

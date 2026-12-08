@@ -4,6 +4,7 @@ import com.mongodb.client.MongoCollection;
 import org.bson.Document;
 import org.example.Conexion.conexionBD;
 import org.example.IDao.IDaoAnimal;
+import org.example.Metodos.AdopcionService;
 import org.example.Modelos.Animal;
 import org.example.Utiles.Estado;
 
@@ -15,6 +16,7 @@ import java.util.List;
 public class DaoAnimal implements IDaoAnimal {
     private MongoCollection<Document> collectionAnimal;
 
+
     public DaoAnimal() {
         collectionAnimal = conexionBD.getInstance()
                 .getDb()
@@ -24,31 +26,27 @@ public class DaoAnimal implements IDaoAnimal {
 
     @Override
     public boolean add(Animal animal) {
-        try {
-            int id =1;
-            while (collectionAnimal.find(new Document("id",id)).first() !=null)
-            {
-                id++;
-            }
-            Document document = new Document();
-            document.append("id", id);
-            document.append("nombre", animal.getNombre());
-            document.append("edad", animal.getEdad());
-            document.append("sexo", animal.getSexo());
-            document.append("descripcion", animal.getDescripcion());
-            document.append("fecha", Date.from(
-                    animal.getFechaIngreso()
-                            .atStartOfDay(ZoneId.systemDefault())
-                            .toInstant()
-            ));
-            document.append("estado", animal.getEstado().name());
-            document.append("raza", animal.getRaza());
-            collectionAnimal.insertOne(document);
 
-            return true;
-        } catch (Exception e) {
-            return false;
+        int id = 1;
+        while (collectionAnimal.find(new Document("id", id)).first() != null) {
+            id++;
         }
+        Document document = new Document();
+        document.append("id", id);
+        document.append("nombre", animal.getNombre());
+        document.append("edad", animal.getEdad());
+        document.append("sexo", animal.getSexo());
+        document.append("descripcion", animal.getDescripcion());
+        document.append("fecha", Date.from(
+                animal.getFechaIngreso()
+                        .atStartOfDay(ZoneId.systemDefault())
+                        .toInstant()
+        ));
+        document.append("estado", animal.getEstado().name());
+        document.append("raza", animal.getRaza());
+        collectionAnimal.insertOne(document);
+
+        return true;
 
     }
 
@@ -63,6 +61,7 @@ public class DaoAnimal implements IDaoAnimal {
 
     @Override
     public List<Animal> getAnimales() {
+
 
         List<Animal> animales = new ArrayList<>();
 
@@ -130,7 +129,7 @@ public class DaoAnimal implements IDaoAnimal {
         for (Document documento : collectionAnimal.find(filtro)) {
 
             Animal animal = new Animal(
-            documento.getInteger("id"),
+                    documento.getInteger("id"),
                     documento.getString("nombre"),
                     Estado.valueOf(documento.getString("estado")),
                     documento.getDate("fecha").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
@@ -142,5 +141,15 @@ public class DaoAnimal implements IDaoAnimal {
 
         }
         return animals;
+    }
+    @Override
+    public List<String> obtenerNombres() {
+        List<String> nombres = new ArrayList<>();
+
+        for (Document document : collectionAnimal.find()) {
+            nombres.add(document.getString("nombre"));
+        }
+
+        return nombres;
     }
 }

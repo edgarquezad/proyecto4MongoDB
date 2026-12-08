@@ -31,19 +31,19 @@
                 </font>
             </Button>
 
-            <Button fx:id="btnGestionAnimales" maxWidth="Infinity"  styleClass="menu-button" text="Gestion Animales" onAction="#mostrarAnimales">
+            <Button fx:id="btnGestionAnimales" maxWidth="Infinity" onAction="#mostrarAnimales" styleClass="menu-button" text="Gestion Animales">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
 
-            <Button fx:id="btnAdoptantes" maxWidth="Infinity" onAction="#mostrarAdoptantes" styleClass="menu-button" text="Adoptantes">
+            <Button fx:id="btnAdoptantes" maxWidth="Infinity" onAction="#mostrarAdoptantes" styleClass="menu-button" text="Gestion Adoptantes">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
 
-            <Button fx:id="btnListaAnimales" maxWidth="Infinity" styleClass="menu-button" text="Lista Animales">
+            <Button fx:id="btnListaAnimales" maxWidth="Infinity" styleClass="menu-button" text="Gestion Adopciones" onAction="#mostrarAdopciones">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>

@@ -9,7 +9,8 @@ public interface IDaoAdoptante {
 
     boolean delete(String dni);
 
-    Adoptante getAdoptante(String dni);
+
+    List<Adoptante>getBuscar(String busqueda);
 
     List<Adoptante> getAdoptantes();
 

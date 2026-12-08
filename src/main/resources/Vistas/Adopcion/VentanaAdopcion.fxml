@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.Controladores.Adopcion.VentanaAdopcion"
+      spacing="20"
+      stylesheets="/Estilos.css"
+      styleClass="contenedor">
+
+    <VBox spacing="5">
+        <Label text="Adopciones" styleClass="subtitulo"/>
+        <Label text="Listado de las Adopciones."
+               styleClass="descripcion"/>
+    </VBox>
+    <VBox spacing="10">
+        <Label text="Datos de Adopcion" styleClass="subtitulo"/>
+
+
+    </VBox>
+
+    <HBox spacing="10">
+
+        <TextField fx:id="txtBuscar"
+                   promptText="Buscar por nombre o código..."
+
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnBuscar" text="Buscar" onAction="#buscar"
+        />
+
+        <Button text="Limpiar" onAction="#limpiar"
+        />
+
+    </HBox>
+    <HBox spacing="10">
+        <Button fx:id="btnAgregar" text="Agregar " onAction="#formularioAgregar">
+
+        </Button>
+        <Button fx:id="btnEditar" text="Editar" onAction="#editarAdopcion"  >
+
+        </Button>
+        <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar">
+
+        </Button>
+
+
+    </HBox>
+    <VBox fx:id="contenedorContenido">
+
+
+        <TableView fx:id="tablaAdopcion"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="colId"
+                             text="Id"
+                             prefWidth="60"/>
+                <TableColumn fx:id="colNombreAnimal"
+                             text="Nombre del Animal"
+                             prefWidth="100"/>
+                <TableColumn fx:id="colNombreAdoptante"
+                             text="Nombre Adoptante"
+                             prefWidth="100"/>
+
+                <TableColumn fx:id="colFechaResolucion"
+                             text="Fecha Resolucion"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colFechaSolicitud"
+                             text="Fecha Solicitud"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colEstadoAdopcion"
+                             text="Estado Adopcion"
+                             prefWidth="120"/>
+
+
+            </columns>
+
+        </TableView>
+    </VBox>
+
+</VBox>

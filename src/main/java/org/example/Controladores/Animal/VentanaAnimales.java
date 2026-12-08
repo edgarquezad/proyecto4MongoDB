@@ -59,7 +59,7 @@ public class VentanaAnimales {
 
     //cargamos la tabla
     @FXML
-    public void cargarTabla() {
+   private void cargarTabla() {
         AnimalService animalService = new AnimalService();
         tablaAnimales.getItems().clear();
         tablaAnimales.setItems(FXCollections.observableArrayList(animalService.obtenerTodos()));

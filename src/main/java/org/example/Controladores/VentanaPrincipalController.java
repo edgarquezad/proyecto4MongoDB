@@ -1,14 +1,17 @@
 package org.example.Controladores;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import org.example.Metodos.GestorLogs;
+import org.example.Utiles.URLS;
 
 import java.io.IOException;
 import java.net.URL;
+import java.rmi.MarshalException;
 import java.util.logging.Level;
 
 
@@ -37,9 +40,9 @@ public class VentanaPrincipalController {
     @FXML
     private void mostrarAnimales() {
 
-        URL url = this.getClass().getResource("/Vistas/Animal/VentanaAnimales.fxml");
+        URL url = this.getClass().getResource(URLS.VentanaAnimales);
         if (url == null) {
-            throw new RuntimeException("Formulario VentanasAnimale_fxml no econtrada");
+            throw new RuntimeException("Formulario VentanasAnimales_fxml no econtrada");
 
         }
 
@@ -52,8 +55,9 @@ public class VentanaPrincipalController {
 
 
         }catch (Exception e){
-            GestorLogs.logger.log(Level.WARNING, "Erro al cargar la ventanaAnimales");
-            throw new RuntimeException(e);
+            String mensaje  ="Erro al cargar la ventanaAnimales";
+            GestorLogs.logger.log(Level.WARNING,mensaje );
+            System.out.printf(mensaje);
 
         }
 
@@ -63,10 +67,10 @@ public class VentanaPrincipalController {
 
     @FXML
     private void mostrarAdoptantes() {
-        URL url =this.getClass().getResource("/Vistas/Adoptante/VentanaAdoptante.fxml");
+        URL url =this.getClass().getResource(URLS.VentanaAdoptante);
         if (url == null){
 
-            throw new RuntimeException("Error al cargar la tabla ventanaAdoptantes");
+            throw new RuntimeException("No se encontró el archivo FXML del formulario de adoptante");
         }
         try {
             FXMLLoader cargarFXML = new FXMLLoader(url);
@@ -76,17 +80,30 @@ public class VentanaPrincipalController {
 
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+         String mensaje = "No se pudo cargat la venta Adoptante";
+         GestorLogs.logger.log(Level.SEVERE, mensaje);
+            System.out.println(mensaje);
         }
 
-
-
-    }
-
-    @FXML
-    private void mostrarAdoptados() {
-        contenedorContenido.getChildren().clear();
     }
 
 
+@FXML
+  private void mostrarAdopciones() {
+        URL url = getClass().getResource(URLS.VentanaAdopcion);
+        if(url == null){
+            throw new RuntimeException("No se encontró el archivo FXML del formulario de adopción");
+        }
+        try {
+                FXMLLoader cargarFXML= new FXMLLoader(url);
+                Parent cargarVentanaAdopcion = cargarFXML.load();
+                contenedorContenido.getChildren().setAll(cargarVentanaAdopcion);
+
+
+        }catch (Exception e){
+            String mensaje = "No se pudo cargar la venta Adopcion";
+            GestorLogs.logger.log(Level.SEVERE, mensaje,e);
+            System.out.println(mensaje);
+        }
+    }
 }

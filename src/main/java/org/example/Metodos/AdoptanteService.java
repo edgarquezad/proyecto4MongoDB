@@ -8,6 +8,7 @@ import java.util.List;
 
 public class AdoptanteService {
     private final DaoAdoptante daoAdoptante = new DaoAdoptante();
+    private final AdopcionService adopcionService = new AdopcionService();
 
     /// /////// Add Adopter  //////////
     public String addAdoptante(Adoptante adoptante) {
@@ -52,7 +53,12 @@ public class AdoptanteService {
         return adoptantes;
     }
 
+    /// ///// Delete adopter //////////
+    ///
     public String delete(Adoptante adoptante) {
+        if (adopcionService.tieneAdopciones(adoptante.getDni())) {
+            return "No se puede eliminar el adoptante porque tiene adopciones asociadas";
+        }
         if (daoAdoptante.delete(adoptante.getDni())) {
             return null;
         } else {
@@ -75,9 +81,23 @@ public class AdoptanteService {
         if (daoAdoptante.update(adoptante)) {
             return null;
         } else {
-            return "no se ha podido modificar el usaurio";
+            return "no se ha podido modificar el usuario ";
         }
     }
 
+    /// ///// seach adopter //////////
+    public List<Adoptante> busqueda(String busqueda) {
 
+        if (busqueda == null || busqueda.trim().isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<Adoptante> list = daoAdoptante.getBuscar(busqueda.trim());
+
+        if (list == null) {
+            return new ArrayList<>();
+        }
+
+        return list;
+    }
 }

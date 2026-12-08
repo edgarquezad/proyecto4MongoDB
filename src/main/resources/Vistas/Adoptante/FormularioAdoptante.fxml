@@ -30,7 +30,7 @@
             </font>
 
         </Button>
-        <Button fx:id="btnGuardar" onAction="#guardarAdoptante" text="Guardar">
+        <Button fx:id="btnGuardar" onAction="#guardar" text="Guardar">
             <font>
                 <Font name="System Bold" size="12.0"/>
             </font>

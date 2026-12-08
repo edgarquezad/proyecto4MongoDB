@@ -19,24 +19,24 @@ public class FormularioAnimales {
     @FXML
     private TextField txtEdad;
     @FXML
-    private ComboBox cbSexo;
+    private ComboBox<String> cbSexo;
     @FXML
-    private ComboBox cbRaza;
+    private ComboBox<String> cbRaza;
     @FXML
     private TextArea txtDescripcion;
     @FXML
     private DatePicker dpFecha;
     @FXML
-    private ComboBox cbEstado;
+    private ComboBox<Estado> cbEstado;
 
 
     AnimalService animalService = new AnimalService();
 
     private VentanaAnimales ventanaAnimales;
-    private Animal animal;
+    private Animal animalSeleccionado;
 
     public void setPiezaSeleccionada(Animal animal) {
-        this.animal = animal;
+        this.animalSeleccionado = animal;
 
         this.txtNombre.setText(animal.getNombre());
         this.txtEdad.setText(String.valueOf(animal.getEdad()));
@@ -96,11 +96,11 @@ public class FormularioAnimales {
             }
 
             String nombre = txtNombre.getText();
-            String raza = (String) cbRaza.getSelectionModel().getSelectedItem();
-            String sexo = (String) cbSexo.getSelectionModel().getSelectedItem();
+            String raza =  cbRaza.getSelectionModel().getSelectedItem();
+            String sexo =cbSexo.getSelectionModel().getSelectedItem();
             String descripcion = txtDescripcion.getText();
             LocalDate localDate = dpFecha.getValue();
-            Estado estado = (Estado) cbEstado.getSelectionModel().getSelectedItem();
+            Estado estado =  cbEstado.getSelectionModel().getSelectedItem();
 
             Animal animal = new Animal(0, nombre, estado, localDate, descripcion, sexo, raza, edad);
             String resultado = animalService.addAnimal(animal);
@@ -128,7 +128,7 @@ public class FormularioAnimales {
             }
         }
         if (valido) {
-            ventanaAnimales.cargarTabla();
+            ventanaAnimales.actualizarTabla();
             limpiar();
         }
 
@@ -145,15 +145,15 @@ public class FormularioAnimales {
         String descripcion = txtDescripcion.getText();
         LocalDate fecha = dpFecha.getValue();
 
-        animal.setNombre(nombre);
-        animal.setEdad(edad);
-        animal.setRaza(raza);
-        animal.setSexo(sexo);
-        animal.setEstado(estado);
-        animal.setDescripcion(descripcion);
-        animal.setFechaIngreso(fecha);
+        animalSeleccionado.setNombre(nombre);
+        animalSeleccionado.setEdad(edad);
+        animalSeleccionado.setRaza(raza);
+        animalSeleccionado.setSexo(sexo);
+        animalSeleccionado.setEstado(estado);
+        animalSeleccionado.setDescripcion(descripcion);
+        animalSeleccionado.setFechaIngreso(fecha);
 
-        String resultado = animalService.editarAnimal(animal);
+        String resultado = animalService.editarAnimal(animalSeleccionado);
         if (resultado == null) {
 
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -168,7 +168,7 @@ public class FormularioAnimales {
 
             Optional<ButtonType> respuesta = alert.showAndWait();
 
-            ventanaAnimales.cargarTabla();
+            ventanaAnimales.actualizarTabla();
 
             if (respuesta.isPresent() && respuesta.get() == salir) {
                 cerrar();
@@ -205,7 +205,7 @@ public class FormularioAnimales {
     }
 @FXML
     public void guardar() {
-        if (animal == null) {
+        if (animalSeleccionado == null) {
             guardarAnimal();
         } else {
             editarAnimal();

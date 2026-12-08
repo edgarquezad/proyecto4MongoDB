@@ -11,6 +11,8 @@ public interface IDaoAnimal {
 
     boolean delete(int id);
 
+    List<String> obtenerNombres();
+
     List<Animal> getAnimales();
 
     boolean update(Animal animal);

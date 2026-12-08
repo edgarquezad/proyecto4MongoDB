@@ -10,7 +10,7 @@ public class Adoptante {
     private String direccion;
     private String email;
     private LocalDate fechaRegistro;
-    private String preferenciasAdopcion;
+    private String preferenciaAdopcion;
 
     public Adoptante(String dni, String nombre, String apellido, String telefono, String direccion, String email, LocalDate fechaRegistro, String preferenciasAdopcion) {
         this.dni = dni;
@@ -20,7 +20,7 @@ public class Adoptante {
         this.direccion = direccion;
         this.email = email;
         this.fechaRegistro = fechaRegistro;
-        this.preferenciasAdopcion = preferenciasAdopcion;
+        this.preferenciaAdopcion = preferenciasAdopcion;
     }
 
     public String getDni() {
@@ -79,25 +79,16 @@ public class Adoptante {
         this.fechaRegistro = fechaRegistro;
     }
 
-    public String getPreferenciasAdopcion() {
-        return preferenciasAdopcion;
+    public String getPreferenciaAdopcion() {
+        return preferenciaAdopcion;
     }
 
-    public void setPreferenciasAdopcion(String preferenciasAdopcion) {
-        this.preferenciasAdopcion = preferenciasAdopcion;
+    public void setPreferenciaAdopcion(String preferenciaAdopcion) {
+        this.preferenciaAdopcion = preferenciaAdopcion;
     }
 
     @Override
     public String toString() {
-        return "Adoptante{" +
-                "dni='" + dni + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", apellido='" + apellido + '\'' +
-                ", telefono=" + telefono +
-                ", direccion='" + direccion + '\'' +
-                ", email='" + email + '\'' +
-                ", fechanaRegistro=" + fechaRegistro +
-                ", preferenciasAdopcion='" + preferenciasAdopcion + '\'' +
-                '}';
+        return nombre;
     }
 }

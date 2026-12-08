@@ -9,7 +9,7 @@
       styleClass="contenedor">
 
     <VBox spacing="5">
-        <Label text="Piezas" styleClass="subtitulo"/>
+        <Label text="Adoptante" styleClass="subtitulo"/>
         <Label text="Listado de los Adoptantes."
                styleClass="descripcion"/>
     </VBox>
@@ -40,7 +40,7 @@
         <Button fx:id="btnEditar" text="Editar Adoptante" onAction="#editarAdoptante"  >
 
         </Button>
-        <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar">
+        <Button fx:id="btnEliminar" onAction="#eliminarAdoptante" text="Eliminar">
 
         </Button>
 

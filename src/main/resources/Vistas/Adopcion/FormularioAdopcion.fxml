@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<VBox fx:id="formularioAdopcion" alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="15"
+      style="-fx-padding: 25;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.Controladores.Adopcion.FormularioAdopcion">
+
+    <Label text="Datos de Adopcion">
+        <font>
+            <Font name="System Bold" size="14.0"/>
+        </font>
+    </Label>
+    <TextField fx:id="txtId" promptText="Id"/>
+    <ComboBox fx:id="cbNombreAnimal" promptText="Nombre del animal" />
+    <ComboBox fx:id="cbNombreAdoptante" promptText="Nombre del Adoptante "/>
+    <DatePicker fx:id="dpFechaResolucion" promptText="Fecha de Resolucion" />
+    <DatePicker fx:id="dpFechaSolicitud" promptText="Fecha de Solicitud"/>
+    <ComboBox fx:id="cbEstadoAdopcion" promptText="Estado de Adopcion"/>
+
+
+    <HBox alignment="CENTER" spacing="10">
+        <Button fx:id="btnCancelar" text="Cancelar" onAction="#cerrar">
+            <font>
+                <Font name="System Bold" size="12.0"/>
+            </font>
+
+        </Button>
+        <Button fx:id="btnGuardar" onAction="#guardar" text="Guardar">
+            <font>
+                <Font name="System Bold" size="12.0"/>
+            </font>
+        </Button>
+
+
+    </HBox>
+
+</VBox>

@@ -95,18 +95,11 @@ public class Animal {
         return estado;
     }
 
+
     @Override
     public String toString() {
-        return "Animales{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", edad=" + edad +
-                ", raza='" + raza + '\'' +
-                ", sexo='" + sexo + '\'' +
-                ", descripcion='" + descripcion + '\'' +
-                ", fechaIngreso=" + fechaIngreso +
-                ", estado=" + estado +
-
-                '}';
+        return nombre;
     }
+
+
 }
