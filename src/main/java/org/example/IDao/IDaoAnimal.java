@@ -3,6 +3,7 @@ package org.example.IDao;
 import org.example.Modelos.Animal;
 
 import java.util.List;
+import java.util.function.BinaryOperator;
 
 public interface IDaoAnimal {
 
@@ -11,7 +12,6 @@ public interface IDaoAnimal {
 
     boolean delete(int id);
 
-    List<String> obtenerNombres();
 
     List<Animal> getAnimales();
 

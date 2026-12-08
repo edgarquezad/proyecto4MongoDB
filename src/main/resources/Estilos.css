@@ -11,17 +11,32 @@
 
 /* Título GESTIÓN */
 .titulo-principal {
-    -fx-text-fill: white;
+    -fx-text-fill: #dc0b0b;
     -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
 /* Subtítulo */
-.subtitulo {
-    -fx-text-fill: #93C5FD;
-    -fx-font-size: 10px;
+
+.titulo-form {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172554;
 }
 
+/* Descripción */
+.subtitulo-form {
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #64748B;
+}
+
+/* Título de sección */
+.titulo-seccion {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #315F85;
+}
 
 
 
@@ -47,15 +62,31 @@
     -fx-background-color: #40558A;
 }
 
-.label-descripcion{
+
+
+
+.button-btTable {
+    -fx-background-color: #192755;
+    -fx-text-fill: #FFFFFF;
     -fx-font-size: 14px;
-    -fx-text-fill: #64748b
-}
-.label-TituloP{
-    -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: #172554;
+    -fx-alignment: CENTER;
+
+    -fx-pref-width: 105px;
+    -fx-min-width: 105px;
+    -fx-max-width: 105px;
+
+    -fx-pref-height: 38px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+
+}
+.button-btTable:hover {
+    -fx-background-color: #345F89;
 }
 
-.tabla-moderna {
+.button-btTable:pressed {
+    -fx-background-color: #192755;
 }
+

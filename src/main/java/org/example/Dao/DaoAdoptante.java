@@ -5,6 +5,7 @@ import org.bson.Document;
 import org.example.Conexion.conexionBD;
 import org.example.IDao.IDaoAdoptante;
 import org.example.Modelos.Adoptante;
+import org.example.Utiles.PreferenciaAdopcion;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -21,19 +22,20 @@ public class DaoAdoptante implements IDaoAdoptante {
     /// /////////// Add /////
     @Override
     public boolean add(Adoptante adoptante) {
-        int id = 1;
-        while (collectionAdoptante.find(new Document("id", id)).first() != null) {
-            id++;
-        }
+        String nombre = adoptante.getNombre();
+        nombre = nombre.substring(0, 1).toUpperCase() + nombre.substring(1).toLowerCase();
+        String apellido = adoptante.getApellido();
+        apellido = apellido.substring(0, 1).toUpperCase() + apellido.substring(1).toLowerCase();
+
         Document document = new Document();
-        document.append("dni", adoptante.getDni());
-        document.append("nombre", adoptante.getNombre());
-        document.append("apellido", adoptante.getApellido());
+        document.append("dni", adoptante.getDni().toUpperCase());
+        document.append("nombre", nombre);
+        document.append("apellido", apellido);
         document.append("telefono", adoptante.getTelefono());
         document.append("direccion", adoptante.getDireccion());
         document.append("email", adoptante.getEmail());
         document.append("fechaRegistro", Date.from(adoptante.getFechaRegistro().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        document.append("preferenciasAdopcion", adoptante.getPreferenciaAdopcion());
+        document.append("preferenciaAdopcion", adoptante.getPreferenciaAdopcion());
         collectionAdoptante.insertOne(document);
 
         return true;
@@ -48,6 +50,13 @@ public class DaoAdoptante implements IDaoAdoptante {
         return collectionAdoptante.deleteOne(filtro).getDeletedCount() > 0;
     }
 
+    @Override
+    public boolean existeDni(String DNI) {
+        return collectionAdoptante.find(
+                new Document("dni", DNI.toUpperCase())
+        ).first() != null;
+
+    }
 
 
     @Override
@@ -71,7 +80,7 @@ public class DaoAdoptante implements IDaoAdoptante {
                     document.getString("direccion"),
                     document.getString("email"),
                     document.getDate("fechaRegistro").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
-                    document.getString("preferenciaAdopcion")
+                    PreferenciaAdopcion.valueOf(document.getString("preferenciaAdopcion"))
             );
             list.add(adoptante);
 
@@ -97,7 +106,7 @@ public class DaoAdoptante implements IDaoAdoptante {
                     document.getString("direccion"),
                     document.getString("email"),
                     document.getDate("fechaRegistro").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
-                    document.getString("preferenciasAdopcion"));
+                    PreferenciaAdopcion.valueOf(document.getString("preferenciaAdopcion")));
             listaAdoptantes.add(adoptante);
 
 
@@ -108,16 +117,20 @@ public class DaoAdoptante implements IDaoAdoptante {
 
     @Override
     public boolean update(Adoptante adoptante) {
+        String nombre = adoptante.getNombre();
+        nombre = nombre.substring(0, 1).toUpperCase() + nombre.substring(1).toLowerCase();
+        String apellido = adoptante.getApellido();
+        apellido = apellido.substring(0, 1).toUpperCase() + apellido.substring(1).toLowerCase();
 
         Document documento = new Document();
-        documento.append("dni", adoptante.getDni());
-        documento.append("nombre", adoptante.getNombre());
-        documento.append("apellido", adoptante.getApellido());
+        documento.append("dni", adoptante.getDni().toUpperCase());
+        documento.append("nombre", nombre);
+        documento.append("apellido", apellido);
         documento.append("telefono", adoptante.getTelefono());
         documento.append("direccion", adoptante.getDireccion());
         documento.append("email", adoptante.getEmail());
         documento.append("fechaRegistro", Date.from(adoptante.getFechaRegistro().atStartOfDay(ZoneId.systemDefault()).toInstant()));
-        documento.append("preferenciasAdopcion", adoptante.getPreferenciaAdopcion());
+        documento.append("preferenciaAdopcion", adoptante.getPreferenciaAdopcion());
 
 
        /* return collectionAdoptante.updateOne(new Document("$or", Arrays.asList

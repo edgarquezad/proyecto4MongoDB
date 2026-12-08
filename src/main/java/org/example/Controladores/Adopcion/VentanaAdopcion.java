@@ -143,6 +143,7 @@ public class VentanaAdopcion {
             Parent vistaFormularioAdopcion = cargadorFormulario.load();
             FormularioAdopcion controladorFormularioAdopcion = cargadorFormulario.getController();
             controladorFormularioAdopcion.setSeleccionAdopcion(seleccionAdopcion);
+            controladorFormularioAdopcion.setVentanaAdopcion(this);
             Stage nuevaVentaFormulario = new Stage();
             nuevaVentaFormulario.setScene(new Scene(vistaFormularioAdopcion));
             nuevaVentaFormulario.show();
@@ -151,7 +152,7 @@ public class VentanaAdopcion {
         } catch (Exception e) {
             String mensaje = "Error al cargar la interfaz del formulario de adopción";
             GestorLogs.logger.log(Level.SEVERE, mensaje, e);
-            System.out.printf(mensaje);
+
         }
 
     }

@@ -4,9 +4,9 @@ import com.mongodb.client.MongoCollection;
 import org.bson.Document;
 import org.example.Conexion.conexionBD;
 import org.example.IDao.IDaoAnimal;
-import org.example.Metodos.AdopcionService;
 import org.example.Modelos.Animal;
 import org.example.Utiles.Estado;
+import org.example.Utiles.Sexo;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -31,9 +31,14 @@ public class DaoAnimal implements IDaoAnimal {
         while (collectionAnimal.find(new Document("id", id)).first() != null) {
             id++;
         }
+        String nombre = animal.getNombre();
+        nombre = nombre.substring(0, 1).toUpperCase() + nombre.substring(1).toLowerCase();
+        String raza = animal.getRaza();
+        raza= raza.substring(0,1).toUpperCase() + raza.substring(1).toLowerCase();
+
         Document document = new Document();
         document.append("id", id);
-        document.append("nombre", animal.getNombre());
+        document.append("nombre", nombre) ;
         document.append("edad", animal.getEdad());
         document.append("sexo", animal.getSexo());
         document.append("descripcion", animal.getDescripcion());
@@ -43,7 +48,7 @@ public class DaoAnimal implements IDaoAnimal {
                         .toInstant()
         ));
         document.append("estado", animal.getEstado().name());
-        document.append("raza", animal.getRaza());
+        document.append("raza", raza);
         collectionAnimal.insertOne(document);
 
         return true;
@@ -75,7 +80,7 @@ public class DaoAnimal implements IDaoAnimal {
                             .atZone(ZoneId.systemDefault())
                             .toLocalDate(),
                     document.getString("descripcion"),
-                    document.getString("sexo"),
+                    Sexo.valueOf(document.getString("sexo")),
                     document.getString("raza"),
                     document.getInteger("edad")
             );
@@ -90,12 +95,15 @@ public class DaoAnimal implements IDaoAnimal {
     @Override
 
     public boolean update(Animal animal) {
+        String nombre = animal.getNombre();
+        nombre = nombre.substring(0, 1).toUpperCase() + nombre.substring(1).toLowerCase();
+        String raza = animal.getRaza();
+        raza= raza.substring(0,1).toUpperCase() + raza.substring(1).toLowerCase();
 
         Document documento = new Document();
-
-        documento.append("nombre", animal.getNombre());
+        documento.append("nombre",nombre);
         documento.append("edad", animal.getEdad());
-        documento.append("raza", animal.getRaza());
+        documento.append("raza", raza);
         documento.append("sexo", animal.getSexo());
         documento.append("fecha", java.util.Date.from(
                 animal.getFechaIngreso()
@@ -134,7 +142,7 @@ public class DaoAnimal implements IDaoAnimal {
                     Estado.valueOf(documento.getString("estado")),
                     documento.getDate("fecha").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
                     documento.getString("descripcion"),
-                    documento.getString("sexo"),
+                    Sexo.valueOf(documento.getString("sexo")),
                     documento.getString("raza"),
                     documento.getInteger("edad"));
             animals.add(animal);
@@ -142,14 +150,5 @@ public class DaoAnimal implements IDaoAnimal {
         }
         return animals;
     }
-    @Override
-    public List<String> obtenerNombres() {
-        List<String> nombres = new ArrayList<>();
 
-        for (Document document : collectionAnimal.find()) {
-            nombres.add(document.getString("nombre"));
-        }
-
-        return nombres;
-    }
 }

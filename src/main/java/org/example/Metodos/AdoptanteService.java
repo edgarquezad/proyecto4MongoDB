@@ -16,6 +16,9 @@ public class AdoptanteService {
         if (adoptante == null) {
             return "no existe ningun adoptante";
         }
+        if (daoAdoptante.existeDni(adoptante.getDni())){
+            return "ya existe un usuario registrado con ese DNI";
+        }
 
         if (adoptante.getNombre() == null || adoptante.getNombre().trim().isEmpty()
                 || adoptante.getApellido() == null || adoptante.getApellido().trim().isEmpty()

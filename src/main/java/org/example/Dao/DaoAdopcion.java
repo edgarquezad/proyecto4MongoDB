@@ -17,10 +17,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class DaoAdopcion implements IDaoAdopcion {
+
     private DaoAnimal daoAnimal = new DaoAnimal();
     private DaoAdoptante daoAdoptante = new DaoAdoptante();
-
-    conexionBD conexion = conexionBD.getInstance();
+    private conexionBD conexion = conexionBD.getInstance();
     private MongoCollection<Document> collectionAdopcion;
 
     public DaoAdopcion() {
@@ -110,55 +110,62 @@ public class DaoAdopcion implements IDaoAdopcion {
 
     @Override
     public List<Adopcion> buscar(String busqueda) {
-        List<Adopcion> lista = new ArrayList<>();
+        List<Adopcion> list = new ArrayList<>();
+        Animal animalEncontrado = null;
+        Adoptante dniEncontrado = null;
 
-        Document filtro = new Document("id",Integer.parseInt(busqueda));
+        for (Animal animal : daoAnimal.getAnimales()) {
+            if (animal.getNombre().equals(busqueda.substring(0,1).toUpperCase()+ busqueda.substring(1).toLowerCase())) {
+                animalEncontrado = animal;
+            }
+        }
+
+        for (Adoptante adoptante : daoAdoptante.getAdoptantes()) {
+            if (adoptante.getNombre().equals(busqueda.substring(0,1).toUpperCase()+ busqueda.substring(1).toLowerCase())) {
+                dniEncontrado = adoptante;
+            }
+        }
+        /// FILTOR DE BUSQUEDA//
+        Document filtro = new Document("$or", List.of(
+                new Document("idAnimal", animalEncontrado != null ? animalEncontrado.getId() : -1),
+                new Document("dniAdoptante", dniEncontrado != null ? dniEncontrado.getDni() : "")
+        ));
+
+        // RECUPERAR las adopciones // /
 
 
         for (Document document : collectionAdopcion.find(filtro)) {
-            Animal animal = null;
-            Adoptante adoptante = null;
-            for (Animal a : daoAnimal.getAnimales()) {
-                if (a.getId() == document.getInteger("idAnimal")) {
-                    animal = a;
+
+            Animal animalEncontradoAdopcion = null;
+            Adoptante adoptanteEncontradoAdopcion = null;
+
+            for (Animal animal : daoAnimal.getAnimales()) {
+                if (animal.getId() == document.getInteger("idAnimal")) {
+                    animalEncontradoAdopcion= animal;
                     break;
                 }
             }
 
-            for (Adoptante a : daoAdoptante.getAdoptantes()) {
-                if (Objects.equals(a.getDni(), document.getString("dniAdoptante"))) {
-                    adoptante = a;
+            for (Adoptante adoptante : daoAdoptante.getAdoptantes()){
+                if(adoptante.getDni().equals(document.getString("dniAdoptante"))){
+                    adoptanteEncontradoAdopcion=adoptante;
                     break;
+
                 }
             }
 
-            Date fechaResolucionDocumento = document.getDate("fechaResolucion");
-            LocalDate fechaResolucion = null;
-
-            if (fechaResolucionDocumento != null) {
-                fechaResolucion = fechaResolucionDocumento.toInstant()
-                        .atZone(ZoneId.systemDefault())
-                        .toLocalDate();
-            }
-
-            LocalDate fechaSolicitud = document.getDate("fechaSolicitud")
-                    .toInstant()
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate();
-
-            Adopcion adopcion = new Adopcion(
-                    document.getInteger("id"),
-                    animal,
-                    adoptante,
-                    fechaResolucion,
-                    fechaSolicitud,
-                    EstadoAdopcion.valueOf(document.getString("estadoAdopcion"))
-            );
-
-            lista.add(adopcion);
+                Adopcion adopcion = new Adopcion(
+                        document.getInteger("id"),
+                        animalEncontradoAdopcion,
+                        adoptanteEncontradoAdopcion,
+                        document.getDate("fechaResolucion").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                        document.getDate("fechaSolicitud").toInstant().atZone(ZoneId.systemDefault()).toLocalDate(),
+                        EstadoAdopcion.valueOf(document.getString("estadoAdopcion"))
+                );
+            list.add(adopcion);
         }
+        return list;
 
-        return lista;
     }
 
 

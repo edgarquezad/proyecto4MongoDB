@@ -92,7 +92,6 @@ public class FormularioAdopcion {
             alert.showAndWait();
         }
 
-
     }
 
     @FXML
@@ -110,6 +109,7 @@ public class FormularioAdopcion {
             alert.setContentText("la modificacion a sido realizada con exito");
             alert.showAndWait();
             ventanaAdopcion.actualizarTabla();
+
             cerrar();
 
 

@@ -21,23 +21,23 @@
 
             <Label styleClass="titulo-principal" text="GESTIÓN" />
 
-            <Label styleClass="subtitulo" text="SISTEMA DE CONTROL" />
+            <Label styleClass="subtitulo-form" text="SISTEMA DE CONTROL" />
 
             <Region prefHeight="20" />
 
-            <Button fx:id="btnInicio" maxWidth="Infinity" onAction="#mostrarInicio" styleClass="menu-button" text="Inicio">
+            <Button  maxWidth="Infinity" onAction="#mostrarInicio" styleClass="menu-button" text="Inicio">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
 
-            <Button fx:id="btnGestionAnimales" maxWidth="Infinity" onAction="#mostrarAnimales" styleClass="menu-button" text="Gestion Animales">
+            <Button maxWidth="Infinity" onAction="#mostrarAnimales" styleClass="menu-button" text="Gestion Animales">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
 
-            <Button fx:id="btnAdoptantes" maxWidth="Infinity" onAction="#mostrarAdoptantes" styleClass="menu-button" text="Gestion Adoptantes">
+            <Button  maxWidth="Infinity" onAction="#mostrarAdoptantes" styleClass="menu-button" text="Gestion Adoptantes">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
@@ -53,20 +53,16 @@
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
-            <Button fx:id="btnListaAdoptados" maxWidth="Infinity" styleClass="menu-button" text="Lista Adopciones">
-                <font>
-                    <Font name="System Bold" size="12.0" />
-                </font>
-            </Button>
+
 
         </VBox>
     </left>
     <center>
         <VBox fx:id="contenedorContenido" spacing="10" style="-fx-padding: 20;">
 
-            <Label fx:id="lblTitulo" styleClass="label-TituloP" text="¡Bienvenido!" />
+            <Label fx:id="lblTitulo" styleClass="titulo-principal" text="¡Bienvenido!" />
 
-            <Label fx:id="lblDescripcion" styleClass="label-descripcion" text="Selecciona un apartado para comenzar a gestionar los datos." />
+            <Label fx:id="lblDescripcion" styleClass="titulo-seccion" text="Selecciona un apartado para comenzar a gestionar los datos." />
 
 
         </VBox>

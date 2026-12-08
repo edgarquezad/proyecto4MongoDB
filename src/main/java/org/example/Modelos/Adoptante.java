@@ -1,5 +1,7 @@
 package org.example.Modelos;
 
+import org.example.Utiles.PreferenciaAdopcion;
+
 import java.time.LocalDate;
 
 public class Adoptante {
@@ -10,9 +12,9 @@ public class Adoptante {
     private String direccion;
     private String email;
     private LocalDate fechaRegistro;
-    private String preferenciaAdopcion;
+    private PreferenciaAdopcion preferenciaAdopcion;
 
-    public Adoptante(String dni, String nombre, String apellido, String telefono, String direccion, String email, LocalDate fechaRegistro, String preferenciasAdopcion) {
+    public Adoptante(String dni, String nombre, String apellido, String telefono, String direccion, String email, LocalDate fechaRegistro, PreferenciaAdopcion preferenciasAdopcion) {
         this.dni = dni;
         this.nombre = nombre;
         this.apellido = apellido;
@@ -79,11 +81,11 @@ public class Adoptante {
         this.fechaRegistro = fechaRegistro;
     }
 
-    public String getPreferenciaAdopcion() {
+    public PreferenciaAdopcion getPreferenciaAdopcion() {
         return preferenciaAdopcion;
     }
 
-    public void setPreferenciaAdopcion(String preferenciaAdopcion) {
+    public void setPreferenciaAdopcion(PreferenciaAdopcion preferenciaAdopcion) {
         this.preferenciaAdopcion = preferenciaAdopcion;
     }
 

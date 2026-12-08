@@ -5,8 +5,10 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.Metodos.AdoptanteService;
 import org.example.Modelos.Adoptante;
+import org.example.Utiles.PreferenciaAdopcion;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 
 public class formularioAdoptante {
     @FXML
@@ -26,23 +28,18 @@ public class formularioAdoptante {
     @FXML
     private DatePicker dpFecha;
     @FXML
-    private ComboBox<String> cbPreferencia;
+    private ComboBox<PreferenciaAdopcion> cbPreferencia;
 
     ///
     public void initialize() {
-        cbPreferencia.getItems().setAll(
-                "Perros pequeños",
-                "Perros medianos",
-                "Perros grandes",
-                "Gatos",
-                "Cachorros",
-                "Animales adultos",
-                "Sin preferencia"
-        );
+        cbPreferencia.getItems().addAll(PreferenciaAdopcion.values());
+
+        cbPreferencia.getSelectionModel().select(PreferenciaAdopcion.Sin_preferencia);
     }
 
     private VentanaAdoptante ventanaAdoptante;
     private Adoptante adoptanteSeleccionado;
+    private AdoptanteService adoptanteService = new AdoptanteService();
 
     public void setVentanaAdoptante(VentanaAdoptante ventanaAdoptante) {
         this.ventanaAdoptante = ventanaAdoptante;
@@ -60,25 +57,24 @@ public class formularioAdoptante {
         this.txtDireccion.setText(adoptante.getDireccion());
         this.txtEmail.setText(adoptante.getEmail());
         this.dpFecha.setValue(adoptante.getFechaRegistro());
-        this.cbPreferencia.setValue(adoptante.getPreferenciaAdopcion());
+        this.cbPreferencia.setValue( adoptante.getPreferenciaAdopcion());
     }
 
 
     @FXML
     private void guardarAdoptante() {
 
-        String dni = txtDni.getText();
+        String dni = txtDni.getText().toUpperCase();
         String nombre = txtNombre.getText();
         String apellido = txtApellido.getText();
         String telefono = txtTelefono.getText();
         String direccion = txtDireccion.getText();
         String email = txtEmail.getText();
         LocalDate fecha = dpFecha.getValue();
-        String preferencia =cbPreferencia.getSelectionModel().getSelectedItem();
+        PreferenciaAdopcion preferencia =cbPreferencia.getSelectionModel().getSelectedItem();
+
 
         Adoptante adoptante = new Adoptante(dni, nombre, apellido, telefono, direccion, email, fecha, preferencia);
-
-        AdoptanteService adoptanteService = new AdoptanteService();
         String resultado = adoptanteService.addAdoptante(adoptante);
 
         if (resultado == null) {
@@ -87,8 +83,8 @@ public class formularioAdoptante {
             alert.setTitle("Usuario agregado ");
             alert.setHeaderText("Usuario guardado con Exito");
             alert.showAndWait();
-            cerrar();
             ventanaAdoptante.actualizarTabla();
+            cerrar();
         } else {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error al Agregar el Usuario");
@@ -100,7 +96,6 @@ public class formularioAdoptante {
     }
     @FXML
     private void editarAdoptente(){
-        AdoptanteService adoptanteService = new AdoptanteService();
 
         adoptanteSeleccionado.setNombre(txtNombre.getText());
         adoptanteSeleccionado.setApellido(txtApellido.getText());
@@ -109,15 +104,15 @@ public class formularioAdoptante {
         adoptanteSeleccionado.setEmail(txtEmail.getText());
         adoptanteSeleccionado.setFechaRegistro(dpFecha.getValue());
         adoptanteSeleccionado.setPreferenciaAdopcion(cbPreferencia.getValue());
-
         String resultado= adoptanteService.editAdoptante(adoptanteSeleccionado);
+
         if(resultado == null){
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Modiciacion exitosa");
             alert.setContentText("la modificacion a sido realizada con exito");
             alert.showAndWait();
             ventanaAdoptante.actualizarTabla();
-
+            cerrar();
 
 
         }else {
@@ -128,7 +123,8 @@ public class formularioAdoptante {
         }
     }
 
-    public void guardar() {
+    @FXML
+    private void guardar() {
         if (adoptanteSeleccionado == null) {
             guardarAdoptante();
         } else {

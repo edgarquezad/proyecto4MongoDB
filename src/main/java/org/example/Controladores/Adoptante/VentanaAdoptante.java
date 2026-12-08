@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import org.example.Metodos.AdoptanteService;
 import org.example.Metodos.GestorLogs;
 import org.example.Modelos.Adoptante;
+import org.example.Utiles.PreferenciaAdopcion;
 import org.example.Utiles.URLS;
 
 import java.net.URL;
@@ -40,7 +41,7 @@ public class VentanaAdoptante {
     @FXML
     private TableColumn<Adoptante, LocalDate> colFechaRegistro;
     @FXML
-    private TableColumn<Adoptante, String> colPreferencia;
+    private TableColumn<Adoptante, PreferenciaAdopcion> colPreferencia;
 
     private final AdoptanteService adoptanteService = new AdoptanteService();
 
@@ -97,9 +98,8 @@ public class VentanaAdoptante {
     }
 
     public void editarAdoptante() {
-
+        System.out.println("SE HA EJECUTADO EDITARADOPTANTE");
         Adoptante adoptanteSeleccionado = tablaAdoptante.getSelectionModel().getSelectedItem();
-
         if (adoptanteSeleccionado == null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error de seleccion");
@@ -107,7 +107,6 @@ public class VentanaAdoptante {
             alert.showAndWait();
             return;
         }
-
         URL url = getClass().getResource(URLS.formularioAdoptante);
         if (url == null) {
             throw new RuntimeException("No se ha podido cargar el FXML del formularioAdoptante");
@@ -118,6 +117,7 @@ public class VentanaAdoptante {
             Parent cargarFormulario = cargarFMXL.load();
             formularioAdoptante capturarSeleccion = cargarFMXL.getController();
             capturarSeleccion.setAdoptanteSeleccionado(adoptanteSeleccionado);
+            capturarSeleccion.setVentanaAdoptante(this);
 
             Stage nuevaVentana = new Stage();
             nuevaVentana.setScene(new Scene(cargarFormulario));

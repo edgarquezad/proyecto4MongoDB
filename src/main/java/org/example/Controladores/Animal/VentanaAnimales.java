@@ -125,7 +125,7 @@ public class VentanaAnimales {
 
             FXMLLoader cargarFormulario = new FXMLLoader(url);
 
-            Parent contenidoFormulario = (Parent) cargarFormulario.load();
+            Parent contenidoFormulario = cargarFormulario.load();
 
             FormularioAnimales formulario = cargarFormulario.getController();
             formulario.setventaAnimales(this);
@@ -196,6 +196,7 @@ public class VentanaAnimales {
 
     public void limpiar() {
         txtBuscar.setText("");
+        actualizarTabla();
 
     }
 }

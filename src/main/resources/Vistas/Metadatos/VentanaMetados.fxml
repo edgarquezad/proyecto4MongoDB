@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.Controladores.Animal.VentanaAnimales"
+      spacing="20"
+      stylesheets="/Estilos.css"
+     >
+
+
+
+    <HBox spacing="10">
+
+        <TextField fx:id="txtBuscar"
+                   promptText="Buscar por nombre o ID..."
+
+                   HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="btnBuscar" text="Buscar" onAction="#buscar"
+        />
+
+        <Button text="Limpiar" onAction="#limpiar"
+        />
+
+    </HBox>
+    <HBox spacing="10">
+        <Button fx:id="btnAgregar" styleClass="button-btTable" text="Agregar" onAction="#formularioAgregar">
+
+        </Button>
+        <Button fx:id="btnEditar" styleClass="button-btTable" text="Editar" onAction="#editarAnimal">
+
+        </Button>
+        <Button fx:id="btnEliminar" styleClass="button-btTable" onAction="#eliminar" text="Eliminar">
+
+        </Button>
+
+
+    </HBox>
+    <VBox >
+
+
+        <TableView fx:id="tablaAnimales"
+                   VBox.vgrow="ALWAYS">
+
+            <columns>
+
+                <TableColumn fx:id="columnId"
+                             text="Id"
+                             prefWidth="60"/>
+
+                <TableColumn fx:id="colNombre"
+                             text="Nombre"
+                             prefWidth="160"/>
+                <TableColumn fx:id="colEdad"
+                             text="Edad"
+                             prefWidth="60"/>
+                <TableColumn fx:id="colRaza"
+                             text="Raza"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colSexo"
+                             text="Sexo"
+                             prefWidth="140"/>
+
+                <TableColumn fx:id="colDescripcion"
+                             text="Descripcion"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colFechaIngreso"
+                             text="Fecha ingreso"
+                             prefWidth="140"/>
+
+                <TableColumn fx:id="colEstado"
+                             text="Estado"
+                             prefWidth="140"/>
+
+
+            </columns>
+
+        </TableView>
+    </VBox>
+
+</VBox>

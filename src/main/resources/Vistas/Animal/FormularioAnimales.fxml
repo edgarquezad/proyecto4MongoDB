@@ -15,7 +15,7 @@
     <TextField fx:id="txtNombre" promptText="Nombre" />
     <TextField fx:id="txtEdad" prefHeight="26.0" prefWidth="300.0" promptText="Edad" />
     <ComboBox fx:id="cbRaza" editable="true" prefHeight="26.0" prefWidth="216.0" promptText="Raza" />
-    <ComboBox fx:id="cbSexo" editable="true" prefHeight="26.0" prefWidth="213.0" promptText="Sexo" />
+    <ComboBox fx:id="cbSexo"  prefHeight="26.0" prefWidth="213.0" promptText="Sexo" />
     <TextArea fx:id="txtDescripcion" promptText="Descripcion" />
     <DatePicker fx:id="dpFecha" promptText="Fecha de ingreso" />
     <ComboBox fx:id="cbEstado" promptText="Estado" />

@@ -1,6 +1,8 @@
 package org.example.Modelos;
 
+import com.sun.jdi.event.StepEvent;
 import org.example.Utiles.Estado;
+import org.example.Utiles.Sexo;
 
 import java.time.LocalDate;
 
@@ -10,13 +12,13 @@ public class Animal {
     private String nombre;
     private int edad;
     private String raza;
-    private String sexo;
+    private Sexo sexo;
     private String descripcion;
     private LocalDate fechaIngreso;
     Estado estado;
 
 
-    public Animal(int id, String nombre, Estado estado, LocalDate fechaIngreso, String descripcion, String sexo, String raza, int edad) {
+    public Animal(int id, String nombre, Estado estado, LocalDate fechaIngreso, String descripcion, Sexo sexo, String raza, int edad) {
         this.id = id;
         this.nombre = nombre;
         this.estado = estado;
@@ -59,11 +61,11 @@ public class Animal {
         this.descripcion = descripcion;
     }
 
-    public String getSexo() {
+    public Sexo getSexo() {
         return sexo;
     }
 
-    public void setSexo(String sexo) {
+    public void setSexo(Sexo sexo) {
         this.sexo = sexo;
     }
 

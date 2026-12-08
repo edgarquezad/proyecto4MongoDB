@@ -36,7 +36,7 @@ public class AnimalService {
             return "Se debe indicar la fecha de ingreso";
         }
 
-        if (animal.getSexo() == null || animal.getSexo().trim().isEmpty()) {
+        if (animal.getSexo() == null) {
             return "The sex fiel cannon be empty";
         }
 

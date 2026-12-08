@@ -1,46 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.Controladores.Adopcion.VentanaAdopcion"
-      spacing="20"
-      stylesheets="/Estilos.css"
-      styleClass="contenedor">
+<?import javafx.scene.text.*?>
+
+<VBox spacing="20" styleClass="contenedor" stylesheets="/Estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Controladores.Adopcion.VentanaAdopcion">
 
     <VBox spacing="5">
-        <Label text="Adopciones" styleClass="subtitulo"/>
-        <Label text="Listado de las Adopciones."
-               styleClass="descripcion"/>
+
+        <Label text="Adopciones"
+               styleClass="titulo-form"/>
+
+        <Label text="Gestión de solicitudes y resoluciones"
+               styleClass="subtitulo-form"/>
+
     </VBox>
-    <VBox spacing="10">
-        <Label text="Datos de Adopcion" styleClass="subtitulo"/>
+
+    <VBox spacing="12">
+        <Label styleClass="titulo-seccion"
+               text="Datos de Adopcion" />
 
 
     </VBox>
 
     <HBox spacing="10">
 
-        <TextField fx:id="txtBuscar"
-                   promptText="Buscar por nombre o código..."
+        <TextField fx:id="txtBuscar" promptText="Buscar por Id" HBox.hgrow="ALWAYS" />
 
-                   HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnBuscar" onAction="#buscar" text="Buscar" />
 
-        <Button fx:id="btnBuscar" text="Buscar" onAction="#buscar"
-        />
-
-        <Button text="Limpiar" onAction="#limpiar"
-        />
+        <Button onAction="#limpiar" text="Limpiar" />
 
     </HBox>
-    <HBox spacing="10">
-        <Button fx:id="btnAgregar" text="Agregar " onAction="#formularioAgregar">
+    <HBox spacing="12">
+        <Button fx:id="btnAgregar" onAction="#formularioAgregar" styleClass="button-btTable" text="Agregar ">
 
         </Button>
-        <Button fx:id="btnEditar" text="Editar" onAction="#editarAdopcion"  >
+        <Button fx:id="btnEditar" onAction="#editarAdopcion" styleClass="button-btTable" text="Editar">
 
         </Button>
-        <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar">
+        <Button fx:id="btnEliminar" onAction="#eliminar" styleClass="button-btTable" text="Eliminar">
 
         </Button>
 
@@ -49,32 +48,19 @@
     <VBox fx:id="contenedorContenido">
 
 
-        <TableView fx:id="tablaAdopcion"
-                   VBox.vgrow="ALWAYS">
+        <TableView fx:id="tablaAdopcion" VBox.vgrow="ALWAYS">
 
             <columns>
 
-                <TableColumn fx:id="colId"
-                             text="Id"
-                             prefWidth="60"/>
-                <TableColumn fx:id="colNombreAnimal"
-                             text="Nombre del Animal"
-                             prefWidth="100"/>
-                <TableColumn fx:id="colNombreAdoptante"
-                             text="Nombre Adoptante"
-                             prefWidth="100"/>
+                <TableColumn fx:id="colId" prefWidth="60" text="Id" />
+                <TableColumn fx:id="colNombreAnimal" prefWidth="140" text="Nombre del Animal" />
+                <TableColumn fx:id="colNombreAdoptante" prefWidth="140" text="Nombre Adoptante" />
 
-                <TableColumn fx:id="colFechaResolucion"
-                             text="Fecha Resolucion"
-                             prefWidth="180"/>
+                <TableColumn fx:id="colFechaResolucion" prefWidth="150" text="Fecha Resolucion" />
 
-                <TableColumn fx:id="colFechaSolicitud"
-                             text="Fecha Solicitud"
-                             prefWidth="180"/>
+                <TableColumn fx:id="colFechaSolicitud" prefWidth="150" text="Fecha Solicitud" />
 
-                <TableColumn fx:id="colEstadoAdopcion"
-                             text="Estado Adopcion"
-                             prefWidth="120"/>
+                <TableColumn fx:id="colEstadoAdopcion" prefWidth="120" text="Estado Adopcion" />
 
 
             </columns>

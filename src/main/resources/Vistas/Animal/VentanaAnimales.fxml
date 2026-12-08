@@ -6,15 +6,15 @@
       fx:controller="org.example.Controladores.Animal.VentanaAnimales"
       spacing="20"
       stylesheets="/Estilos.css"
-      styleClass="contenedor">
+     >
 
     <VBox spacing="5">
-        <Label text="Piezas" styleClass="subtitulo"/>
-        <Label text="Listado de piezas registradas."
-               styleClass="descripcion"/>
+        <Label text="Gestion de Animales" styleClass="titulo-form"/>
+        <Label text="Listado de animales registrados."
+               styleClass="subtitulo-form"/>
     </VBox>
     <VBox spacing="10">
-        <Label text="Datos de la pieza" styleClass="subtitulo"/>
+        <Label text="Datos del animal" styleClass="titulo-seccion"/>
 
 
     </VBox>
@@ -22,7 +22,7 @@
     <HBox spacing="10">
 
         <TextField fx:id="txtBuscar"
-                   promptText="Buscar por nombre o código..."
+                   promptText="Buscar por nombre o ID..."
 
                    HBox.hgrow="ALWAYS"/>
 
@@ -34,19 +34,19 @@
 
     </HBox>
     <HBox spacing="10">
-        <Button fx:id="btnAgregar" text="Agregar Animal" onAction="#formularioAgregar">
+        <Button fx:id="btnAgregar" styleClass="button-btTable" text="Agregar" onAction="#formularioAgregar">
 
         </Button>
-        <Button fx:id="btnEditar" text="Editar Animal" onAction="#editarAnimal"  >
+        <Button fx:id="btnEditar" styleClass="button-btTable" text="Editar" onAction="#editarAnimal">
 
         </Button>
-        <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar Animal">
+        <Button fx:id="btnEliminar" styleClass="button-btTable" onAction="#eliminar" text="Eliminar">
 
         </Button>
 
 
     </HBox>
-    <VBox fx:id="contenedorContenido">
+    <VBox >
 
 
         <TableView fx:id="tablaAnimales"
@@ -55,12 +55,12 @@
             <columns>
 
                 <TableColumn fx:id="columnId"
-                             text="Código"
-                             prefWidth="130"/>
+                             text="Id"
+                             prefWidth="60"/>
 
                 <TableColumn fx:id="colNombre"
                              text="Nombre"
-                             prefWidth="180"/>
+                             prefWidth="160"/>
                 <TableColumn fx:id="colEdad"
                              text="Edad"
                              prefWidth="60"/>
@@ -70,7 +70,7 @@
 
                 <TableColumn fx:id="colSexo"
                              text="Sexo"
-                             prefWidth="180"/>
+                             prefWidth="140"/>
 
                 <TableColumn fx:id="colDescripcion"
                              text="Descripcion"
@@ -78,11 +78,11 @@
 
                 <TableColumn fx:id="colFechaIngreso"
                              text="Fecha ingreso"
-                             prefWidth="180"/>
+                             prefWidth="140"/>
 
                 <TableColumn fx:id="colEstado"
                              text="Estado"
-                             prefWidth="180"/>
+                             prefWidth="140"/>
 
 
             </columns>
