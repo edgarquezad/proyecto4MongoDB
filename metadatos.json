@@ -1,0 +1,44 @@
+{
+  "nombreBD": "BDGestionRefugio",
+  "colecciones": [
+    {
+      "nombreColeccion": "Adoptante",
+      "numeroDocumentos": 2,
+      "indices": [
+        {
+          "nombreIndice": "_id_",
+          "campos": {
+            "_id": 1
+          },
+          "tipo": "{\"_id\": 1}"
+        }
+      ]
+    },
+    {
+      "nombreColeccion": "Animales",
+      "numeroDocumentos": 2,
+      "indices": [
+        {
+          "nombreIndice": "_id_",
+          "campos": {
+            "_id": 1
+          },
+          "tipo": "{\"_id\": 1}"
+        }
+      ]
+    },
+    {
+      "nombreColeccion": "Adopcion",
+      "numeroDocumentos": 1,
+      "indices": [
+        {
+          "nombreIndice": "_id_",
+          "campos": {
+            "_id": 1
+          },
+          "tipo": "{\"_id\": 1}"
+        }
+      ]
+    }
+  ]
+}

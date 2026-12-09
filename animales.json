@@ -1,0 +1,30 @@
+[
+  {
+    "_id": {
+      "timestamp": 1796741483,
+      "nonce": 7530117210241213399
+    },
+    "id": 1,
+    "nombre": "Chesco",
+    "edad": 3,
+    "sexo": "Hembre",
+    "descripcion": "",
+    "fecha": "Dec 1, 2026, 12:00:00 AM",
+    "estado": "reservado",
+    "raza": "Golden retriever"
+  },
+  {
+    "_id": {
+      "timestamp": 1796742345,
+      "nonce": 8210171827353244118
+    },
+    "id": 2,
+    "nombre": "Luna",
+    "edad": 4,
+    "sexo": "Macho",
+    "descripcion": "Prueba de agregar",
+    "fecha": "Nov 30, 2026, 12:00:00 AM",
+    "estado": "disponible",
+    "raza": "Aleman"
+  }
+]

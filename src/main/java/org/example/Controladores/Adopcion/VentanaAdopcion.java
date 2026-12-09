@@ -11,9 +11,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import org.example.Metodos.AdopcionService;
 import org.example.Metodos.GestorLogs;
-import org.example.Modelos.Adopcion;
-import org.example.Modelos.Adoptante;
-import org.example.Modelos.Animal;
+import org.example.Modelos.*;
 import org.example.Utiles.EstadoAdopcion;
 import org.example.Utiles.URLS;
 
@@ -174,5 +172,44 @@ public class VentanaAdopcion {
             alert.showAndWait();
 
         }
+    }
+    public void exportarXml() {
+        Alert alerta;
+        if( ExportarXML.exportarAdopciones()){
+
+            alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Exportación XML");
+            alerta.setHeaderText(null);
+            alerta.setContentText("XML se han exportado correctamente a adopcion.xml.");
+
+        } else {
+
+            alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de exportación");
+            alerta.setHeaderText(null);
+            alerta.setContentText("No se han podido exportar .");
+        }
+
+        alerta.showAndWait();
+
+    }
+    public void exportarJson() {
+        Alert alerta ;
+        if( ExportarJson.exportarAdopciones()){
+
+            alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Exportación JSON");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Json se han exportado correctamente a adopciones.json.");
+
+        } else {
+
+            alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de exportación");
+            alerta.setHeaderText(null);
+            alerta.setContentText("No se han podido exportar .");
+        }
+
+        alerta.showAndWait();
     }
 }

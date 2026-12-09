@@ -11,6 +11,8 @@ import javafx.stage.Stage;
 import org.example.Metodos.AnimalService;
 import org.example.Metodos.GestorLogs;
 import org.example.Modelos.Animal;
+import org.example.Modelos.ExportarJson;
+import org.example.Modelos.ExportarXML;
 import org.example.Utiles.Estado;
 import org.example.Utiles.URLS;
 
@@ -199,4 +201,47 @@ public class VentanaAnimales {
         actualizarTabla();
 
     }
+
+    public void exportarXml() {
+        Alert alerta;
+      if( ExportarXML.exportarAnimales()){
+
+        alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("Exportación XML");
+        alerta.setHeaderText(null);
+        alerta.setContentText("XML se han exportado correctamente a animales.xml.");
+
+    } else {
+
+        alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle("Error de exportación");
+        alerta.setHeaderText(null);
+        alerta.setContentText("No se han podido exportar .");
+    }
+
+        alerta.showAndWait();
+
+    }
+
+    public void exportarJson() {
+        Alert alerta ;
+       if( ExportarJson.exportarAnimales()){
+
+           alerta = new Alert(Alert.AlertType.INFORMATION);
+           alerta.setTitle("Exportación JSON");
+           alerta.setHeaderText(null);
+           alerta.setContentText("Json se han exportado correctamente a animales.json.");
+
+       } else {
+
+           alerta = new Alert(Alert.AlertType.ERROR);
+           alerta.setTitle("Error de exportación");
+           alerta.setHeaderText(null);
+           alerta.setContentText("No se han podido exportar .");
+       }
+
+        alerta.showAndWait();
+       }
+
+
 }

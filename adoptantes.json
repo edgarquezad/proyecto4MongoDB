@@ -1,0 +1,30 @@
+[
+  {
+    "_id": {
+      "timestamp": 1796744093,
+      "nonce": 3870059491945166524
+    },
+    "dni": "7343547S",
+    "nombre": "Edgar",
+    "apellido": "Quezada",
+    "telefono": "323232323",
+    "direccion": "ert",
+    "email": "qwewq",
+    "fechaRegistro": "Dec 1, 2026, 12:00:00 AM",
+    "preferenciaAdopcion": "Perros_medianos"
+  },
+  {
+    "_id": {
+      "timestamp": 1796744463,
+      "nonce": -1819761731146719161
+    },
+    "dni": "1233232D",
+    "nombre": "Weq",
+    "apellido": "Qweq",
+    "telefono": "213131313",
+    "direccion": "qwewqe",
+    "email": "qweqw",
+    "fechaRegistro": "Dec 3, 2026, 12:00:00 AM",
+    "preferenciaAdopcion": "Perros_medianos"
+  }
+]

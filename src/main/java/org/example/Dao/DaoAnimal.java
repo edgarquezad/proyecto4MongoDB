@@ -2,7 +2,7 @@ package org.example.Dao;
 
 import com.mongodb.client.MongoCollection;
 import org.bson.Document;
-import org.example.Conexion.conexionBD;
+import org.example.Conexion.ConexionBD;
 import org.example.IDao.IDaoAnimal;
 import org.example.Modelos.Animal;
 import org.example.Utiles.Estado;
@@ -18,7 +18,7 @@ public class DaoAnimal implements IDaoAnimal {
 
 
     public DaoAnimal() {
-        collectionAnimal = conexionBD.getInstance()
+        collectionAnimal = ConexionBD.getInstance()
                 .getDb()
                 .getCollection("Animales");
     }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import java.net.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="fondo-principal" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Controladores.VentanaPrincipalController">
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="fondo-principal" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Controladores.VentanaPrincipalController">
 
     <stylesheets>
         <URL value="@Estilos.css" />
@@ -43,12 +43,12 @@
                 </font>
             </Button>
 
-            <Button fx:id="btnListaAnimales" maxWidth="Infinity" styleClass="menu-button" text="Gestion Adopciones" onAction="#mostrarAdopciones">
+            <Button maxWidth="Infinity" styleClass="menu-button" text="Gestion Adopciones" onAction="#mostrarAdopciones">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Button>
-            <Button fx:id="btnListaAdoptantes" maxWidth="Infinity" styleClass="menu-button" text=" Lista Adoptantes">
+            <Button  maxWidth="Infinity" onAction="#mostrarMetadatos" styleClass="menu-button" text=" Metadatos">
                 <font>
                     <Font name="System Bold" size="12.0" />
                 </font>

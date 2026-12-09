@@ -1,0 +1,36 @@
+<adopciones>
+  <registros>
+    <adopcion>
+      <campos>
+        <campo>
+          <nombre>_id</nombre>
+          <valor>6b1824cfe6bee858d7266046</valor>
+        </campo>
+        <campo>
+          <nombre>id</nombre>
+          <valor>1</valor>
+        </campo>
+        <campo>
+          <nombre>idAnimal</nombre>
+          <valor>1</valor>
+        </campo>
+        <campo>
+          <nombre>dniAdoptante</nombre>
+          <valor>7343547S</valor>
+        </campo>
+        <campo>
+          <nombre>fechaResolucion</nombre>
+          <valor>Thu Dec 03 00:00:00 CET 2026</valor>
+        </campo>
+        <campo>
+          <nombre>fechaSolicitud</nombre>
+          <valor>Wed Dec 09 00:00:00 CET 2026</valor>
+        </campo>
+        <campo>
+          <nombre>estadoAdopcion</nombre>
+          <valor>aprobado</valor>
+        </campo>
+      </campos>
+    </adopcion>
+  </registros>
+</adopciones>

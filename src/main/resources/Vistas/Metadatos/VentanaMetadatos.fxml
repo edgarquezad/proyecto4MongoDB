@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="/Estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.Controladores.VentanaMetadatos">
+<top>
+        <VBox spacing="10" style="-fx-padding: 20;">
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Metadatos de MongoDB" />
+
+            <HBox spacing="15">
+                <Label text="Base de datos:" />
+                <Label fx:id="lblNombreBD" text="" />
+            </HBox>
+        </VBox>
+
+</top>
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Colecciones" />
+
+            <TableView fx:id="tablaColecciones" prefHeight="180">
+                <columns>
+                    <TableColumn fx:id="colNombreColeccion" prefWidth="250" text="Nombre de colección" />
+                    <TableColumn fx:id="colNumeroDocumentos" prefWidth="200" text="Número de documentos" />
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-padding: 15;">
+            <Button fx:id="btnExportarJSON" onAction="#exportarJSON" text="Exportar JSON" />
+            <Button fx:id="btnExportarXML" onAction="#exportarXML" text="Exportar XML" />
+        </HBox>
+    </bottom>
+
+
+</BorderPane>

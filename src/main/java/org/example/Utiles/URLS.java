@@ -22,5 +22,8 @@ public class URLS {
     public static final String VentanaAdopcion =
             "/Vistas/Adopcion/VentanaAdopcion.fxml";
 
+    public static final String VentanaMetadatos =
+            "/Vistas/Metadatos/VentanaMetadatos.fxml";
+
 }
 

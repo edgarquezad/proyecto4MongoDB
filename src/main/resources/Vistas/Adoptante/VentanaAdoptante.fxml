@@ -88,6 +88,18 @@
             </columns>
 
         </TableView>
+
     </VBox>
+    <HBox spacing="10">
+
+        <Button  styleClass="button-btTable" text="ExportarJson" onAction="#exportarJson">
+
+        </Button>
+        <Button  styleClass="button-btTable" onAction="#exportarXml" text="ExportarXml">
+
+        </Button>
+
+
+    </HBox>
 
 </VBox>

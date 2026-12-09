@@ -1,0 +1,14 @@
+[
+  {
+    "_id": {
+      "timestamp": 1796744399,
+      "nonce": -1819761731146719162
+    },
+    "id": 1,
+    "idAnimal": 1,
+    "dniAdoptante": "7343547S",
+    "fechaResolucion": "Dec 3, 2026, 12:00:00 AM",
+    "fechaSolicitud": "Dec 9, 2026, 12:00:00 AM",
+    "estadoAdopcion": "aprobado"
+  }
+]

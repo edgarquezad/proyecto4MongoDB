@@ -2,7 +2,7 @@ package org.example.Dao;
 
 import com.mongodb.client.MongoCollection;
 import org.bson.Document;
-import org.example.Conexion.conexionBD;
+import org.example.Conexion.ConexionBD;
 import org.example.IDao.IDaoAdopcion;
 import org.example.Modelos.Adopcion;
 import org.example.Modelos.Adoptante;
@@ -20,7 +20,7 @@ public class DaoAdopcion implements IDaoAdopcion {
 
     private DaoAnimal daoAnimal = new DaoAnimal();
     private DaoAdoptante daoAdoptante = new DaoAdoptante();
-    private conexionBD conexion = conexionBD.getInstance();
+    private ConexionBD conexion = ConexionBD.getInstance();
     private MongoCollection<Document> collectionAdopcion;
 
     public DaoAdopcion() {

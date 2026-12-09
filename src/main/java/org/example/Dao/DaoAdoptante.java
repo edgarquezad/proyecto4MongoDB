@@ -2,7 +2,7 @@ package org.example.Dao;
 
 import com.mongodb.client.MongoCollection;
 import org.bson.Document;
-import org.example.Conexion.conexionBD;
+import org.example.Conexion.ConexionBD;
 import org.example.IDao.IDaoAdoptante;
 import org.example.Modelos.Adoptante;
 import org.example.Utiles.PreferenciaAdopcion;
@@ -16,7 +16,7 @@ public class DaoAdoptante implements IDaoAdoptante {
     private MongoCollection<Document> collectionAdoptante;
 
     public DaoAdoptante() {
-        collectionAdoptante = conexionBD.getInstance().getDb().getCollection("Adoptante");
+        collectionAdoptante = ConexionBD.getInstance().getDb().getCollection("Adoptante");
     }
 
     /// /////////// Add /////

@@ -104,4 +104,26 @@ public class VentanaPrincipalController {
             System.out.println(mensaje);
         }
     }
+
+    @FXML
+    private void mostrarMetadatos(){
+        URL url = getClass().getResource(URLS.VentanaMetadatos);
+        if (url == null) {
+            throw new RuntimeException("No se encontró el archivo FXML del formulario Metadatos");
+        }
+        try {
+            FXMLLoader cargarFMXL= new FXMLLoader(url);
+            Parent cargarVentanaMetadatos = cargarFMXL.load();
+            contenedorContenido.getChildren().setAll(cargarVentanaMetadatos);
+
+
+        }catch (Exception e){
+            String mensaje = "No se pudo cargar la ventana Metadatos";
+            GestorLogs.logger.log(Level.SEVERE, mensaje, e);
+            System.out.println(mensaje);
+
+        }
+
+
+    }
 }
